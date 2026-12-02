@@ -42,12 +42,12 @@ from jdhsrpy.visualize import spectrum_plot
 
 file_directory = os.path.join(os.getcwd(), "nu80414202001-impulsive") 
 nu_files = [
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.pha",
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.arf",
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.rmf",
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.pha",
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.arf",
-    f"{TEST_DATA_LOCATION}/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.rmf",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.pha",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.arf",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.rmf",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.pha",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.arf",
+    f"{TEST_DATA_LOCATION}/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.rmf",
 ]
 os.makedirs(file_directory, exist_ok=True)
 filename_phas = []
