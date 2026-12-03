@@ -22,6 +22,19 @@ that found from the model fits without the non-thermal component.
 Moreover, fitting just FPMB (since the area used for FPMA could be 
 considered as it was closer to the chip-gap) only extends the 
 preferability of the model with the non-thermal component.
+
+.. note::
+    The number of steps per walker has been reduced from something 
+    sensible (1,000) to something less time consuming to run this 
+    example (100). See variable ``steps_per_walker``.
+
+    Moreover, the number of burned walkers was decreased from something
+    sensible (100 for the double thermal & double thermal+non-thermal 
+    and 800 for the triple thermal case) to something in keeping with 
+    the reduced number of steps. See vairable ``burn_mcmc``.
+
+    If you want to run this example, I would change these values that 
+    are defined later in the example.
 """
 
 import ntpath
@@ -199,8 +212,10 @@ plt.show()
 #
 # We can also easily run MCMC analysis.
 
-mcmc_result = fitter_2t.run_mcmc(steps_per_walker=1_000)
-fitter_2t.burn_mcmc = 100
+steps_per_walker = 100
+burn_mcmc = 10
+mcmc_result = fitter_2t.run_mcmc(steps_per_walker=steps_per_walker)
+fitter_2t.burn_mcmc = burn_mcmc
 
 # %%
 # We can see the log-probability chain of the walkers.
@@ -320,8 +335,8 @@ plt.show()
 #
 # We can also easily run MCMC analysis.
 
-mcmc_result = fitter_3t.run_mcmc(steps_per_walker=1_000)
-fitter_3t.burn_mcmc = 800
+mcmc_result = fitter_3t.run_mcmc(steps_per_walker=steps_per_walker)
+fitter_3t.burn_mcmc = burn_mcmc
 
 # %%
 # We can see the log-probability chain of the walkers.
@@ -434,8 +449,8 @@ plt.show()
 #
 # We can also easily run MCMC analysis.
 
-mcmc_result = fitter_2t1nt.run_mcmc(steps_per_walker=1_000)
-fitter_2t1nt.burn_mcmc = 100
+mcmc_result = fitter_2t1nt.run_mcmc(steps_per_walker=steps_per_walker)
+fitter_2t1nt.burn_mcmc = burn_mcmc
 
 # %%
 # We can see the log-probability chain of the walkers.

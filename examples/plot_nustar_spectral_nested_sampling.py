@@ -12,6 +12,19 @@ Different model combinations will be tested on the spectra:
 - Double-thermal and non-thermal
 
 This follows on from the simultaneous fitting example.
+
+.. note::
+    The number representing the stopping criteria that estimates the 
+    hyper volume not explored in detail yet is made a lot higher from 
+    1e-1 (estimated 90% explored) to 9e-1 (10% explored) so less time is 
+    consumed to run this example. See variable ``dlogz``.
+
+    Moreover, the number of live-points is also reduced from something 
+    useful (~1,000) to something that cuts a lot sown in computation 
+    time (10). See vairable ``nlive``.
+
+    If you want to run this example, I would change these values that 
+    are defined later in the example.
 """
 
 import ntpath
@@ -193,25 +206,25 @@ fitter_2t.params["C_spectrum2"] = {"Status":"freeze", "Value":cb_const}
 # the whole posterior space to map it. Let's choose 1,000.
 
 fitter_2t.loglikelihood  = "poisson"
-dlogz = 5e-1#1e-1 # 90% of volume to be estimated
-nlive = 100#1_000 # number of live points (think walkers from an MCMC)
+dlogz = 9e-1 # 5e-1#1e-1 # 90% of volume to be estimated
+nlive = 10 # 100#1_000 # number of live points (think walkers from an MCMC)
 
 print("Starting to run 'Nestle' for double thermal model representation.")
 t0 = time()
 fitter_2t.run_nested(code="nestle", nlive=nlive, method='multi', tol=dlogz, callback=nestle.print_progress)
 t1 = time()
 timenestle = (t1-t0)
-print("Time taken to run 'Nestle' for double thermal model is {} seconds.".format(timenestle))
+print("\nTime taken to run 'Nestle' for double thermal model is {} seconds.".format(timenestle))
 
 # %%
 # Retreive important metrics
 # ==========================
 
-logZnestle = fitter_2t.nestle.logz # value of logZ
-infogainnestle1 = fitter_2t.nestle.h # value of the information gain in nats
-logZerrnestle1 = np.sqrt(infogainnestle1/nlive) # estimate of the statistcal uncertainty on logZ
+logZnestle_2t = fitter_2t.nestle.logz # value of logZ
+infogainnestle_2t = fitter_2t.nestle.h # value of the information gain in nats
+logZerrnestle_2t = np.sqrt(infogainnestle_2t/nlive) # estimate of the statistcal uncertainty on logZ
 
-print("log(Z) = {} ± {}".format(logZnestle, logZerrnestle1))
+print("log(Z) = {} ± {}".format(logZnestle_2t, logZerrnestle_2t))
 print(fitter_2t.nestle.summary())
 
 # %%
@@ -221,20 +234,27 @@ print(fitter_2t.nestle.summary())
 # Since the fitter object was moved to legacy in Sunkit-spex, the nested 
 # sampling result needs to be handled manually in some parts.
 
-# re-scale weights to have a maximum of one
-nweights = fitter_2t.nestle.weights/np.max(fitter_2t.nestle.weights)
-# get the probability of keeping a sample from the weights
-keepidx = np.nonzero(np.random.default_rng(seed).random(len(nweights)) < nweights)[0]
-# trick the fitter object so it doesn't think fitting has happened
-fitter_2t._latest_fit_run = "None"
-# extract the nested sampling samples
-samples = fitter_2t.nestle.samples[keepidx,:]
-# define the median (50%) and 1-sigma (68.27%)
-_cr = 0.6827 # sigma
-mid = 0.5
-# update meidan value for the spectra from the samples as well as 1-signma equivalent errors
-qs = np.quantile(samples, [mid-_cr/2,mid,mid+_cr/2], axis=0)
-value_and_error = [[qs[1,i], (qs[1,i]-qs[0,i], qs[2,i]-qs[1,i])] for i in range(np.shape(fitter_2t.nestle.samples)[1])]
+def samples_and_values(fitter_obj):
+    """
+    Obtain samples from the nested output and median values with errors.
+    """
+    # re-scale weights to have a maximum of one
+    nweights = fitter_obj.nestle.weights/np.max(fitter_obj.nestle.weights)
+    # get the probability of keeping a sample from the weights
+    keepidx = np.nonzero(np.random.default_rng(seed).random(len(nweights)) < nweights)[0]
+    # trick the fitter_obj object so it doesn't think fitting has happened
+    fitter_obj._latest_fit_run = "None"
+    # extract the nested sampling samples
+    samples = fitter_obj.nestle.samples[keepidx,:]
+    # define the median (50%) and 1-sigma (68.27%)
+    _cr = 0.6827 # sigma
+    mid = 0.5
+    # update meidan value for the spectra from the samples as well as 1-signma equivalent errors
+    qs = np.quantile(samples, [mid-_cr/2,mid,mid+_cr/2], axis=0)
+    v_and_e = [[qs[1,i], (qs[1,i]-qs[0,i], qs[2,i]-qs[1,i])] for i in range(np.shape(fitter_obj.nestle.samples)[1])]
+    return samples, v_and_e
+
+samples, value_and_error = samples_and_values(fitter_2t)
 
 # update the parameter table with the nested sampling results
 for c, stat in enumerate(["Value", "Error"]):
@@ -246,6 +266,12 @@ for c, stat in enumerate(["Value", "Error"]):
 # no fit took place so need to update the spectrum 2 pre-flare component manually
 fitter_2t.params["T1_spectrum2"] = {"Value":fitter_2t.params["Value", "T1_spectrum1"]}
 fitter_2t.params["EM1_spectrum2"] = {"Value":fitter_2t.params["Value", "EM1_spectrum1"]} 
+
+# %%
+# Corner plot
+# ***********
+#
+# The result can now plotted.
 
 # define a function to plot the samples
 def plotposts(samples, labels, fixa=False, **kwargs):
@@ -263,17 +289,13 @@ def plotposts(samples, labels, fixa=False, **kwargs):
     
     return fig
 
-# %%
-# Plotting
-# ********
-#
-# The result can now plotted.
-# %%
-# The corner plot of the walkers.
-
 labels = ["T2 [MK]", "EM2 [1e46 cm^-3]"]
-plotposts(fitter_2t.nestle.samples[keepidx,:], labels, fixa=False)
+plotposts(samples, labels, fixa=False)
 plt.show()
+
+# %%
+# Spectral plot
+# *************
 
 # plot the result
 plt.figure(figsize=figsize)
@@ -284,8 +306,6 @@ for a in axes:
     a.set_ylim(ylims)
 plt.tight_layout()
 plt.show()
-
-exit()
 
 # %%
 # Triple thermal fit
@@ -299,6 +319,7 @@ exit()
 
 # set up fitter 
 fitter_3t = spectral_fitting.get_fitter_object(*filename_phas)
+fitter_3t.energy_fitting_range = energy_fit_range
 # set model
 spectral_fitting.set_triple_thermal_model(fitter_3t)
 print(fitter_3t.params)
@@ -313,84 +334,73 @@ fitter_3t.params["EM1_spectrum1"] = {"Status":"freeze", "Value":pre_em.value*1e-
 fitter_3t.params["T2_spectrum1"] = {"Value":7, "Bounds":(2, 8.1)}
 fitter_3t.params["EM2_spectrum1"] = {"Value":5e-2, "Bounds":(1e-4, 1e-1)}
 
-fitter_3t.params["T3_spectrum1"] = {"Status":"freeze", "Value":60, "Bounds":(6, 977)} # highest T is 977 MK
-fitter_3t.params["EM3_spectrum1"] = {"Status":"freeze", "Value":1e-5, "Bounds":(1e-8, 1e-2)}
+fitter_3t.params["T3_spectrum1"] = {"Status":"free", "Value":60, "Bounds":(6, 977)} # highest T is 977 MK
+fitter_3t.params["EM3_spectrum1"] = {"Status":"free", "Value":1e-5, "Bounds":(1e-8, 1e-2)}
 
 fitter_3t.params["C_spectrum1"] = "freeze"
 fitter_3t.params["C_spectrum2"] = {"Status":"freeze", "Value":cb_const}
 
 # %%
-# Fitting
-# *******
+# Set-up and run the nested sampling
+# **********************************
+
+fitter_3t.loglikelihood  = "poisson"
+
+print("Starting to run 'Nestle' for triple thermal model representation.")
+t0 = time()
+fitter_3t.run_nested(code="nestle", nlive=nlive, method='multi', tol=dlogz, callback=nestle.print_progress)
+t1 = time()
+timenestle = (t1-t0)
+print("\nTime taken to run 'Nestle' for triple thermal model is {} seconds.".format(timenestle))
+
+# %%
+# Retreive important metrics
+# ==========================
+
+logZnestle_3t = fitter_3t.nestle.logz # value of logZ
+infogainnestle_3t = fitter_3t.nestle.h # value of the information gain in nats
+logZerrnestle_3t = np.sqrt(infogainnestle_3t/nlive) # estimate of the statistcal uncertainty on logZ
+
+print("log(Z) = {} ± {}".format(logZnestle_3t, logZerrnestle_3t))
+print(fitter_3t.nestle.summary())
+
+# %%
+# Convert results to MCMC-like for the fitter
+# ===========================================
 #
-# We will fit the models separately then all together.
+# Since the fitter object was moved to legacy in Sunkit-spex, the nested 
+# sampling result needs to be handled manually in some parts.
+
+samples, value_and_error = samples_and_values(fitter_3t)
+
+# update the parameter table with the nested sampling results
+for c, stat in enumerate(["Value", "Error"]):
+    fitter_3t.params[f"T2_spectrum1",stat] = value_and_error[0][c]
+    fitter_3t.params[f"EM2_spectrum1",stat] = value_and_error[1][c]
+    fitter_3t.params[f"T3_spectrum1",stat] = value_and_error[2][c]
+    fitter_3t.params[f"EM3_spectrum1",stat] = value_and_error[3][c]
+    fitter_3t.params[f"T2_spectrum2",stat] = value_and_error[0][c]
+    fitter_3t.params[f"EM2_spectrum2",stat] = value_and_error[1][c]
+    fitter_3t.params[f"T3_spectrum2",stat] = value_and_error[2][c]
+    fitter_3t.params[f"EM3_spectrum2",stat] = value_and_error[3][c]
+
+# no fit took place so need to update the spectrum 2 pre-flare component manually
+fitter_3t.params["T1_spectrum2"] = {"Value":fitter_3t.params["Value", "T1_spectrum1"]}
+fitter_3t.params["EM1_spectrum2"] = {"Value":fitter_3t.params["Value", "EM1_spectrum1"]} 
+
+# %%
+# Corner plot
+# ***********
 #
-# Start by fitting the first thermal model to the lower energies.
+# The result can now plotted.
 
-split_e = 4
-fitter_3t.energy_fitting_range = [energy_fit_range[0], split_e]
-fitter_3t.fit(tol=tol)
-
-# %%
-# Now fix that lower energy model and fit the higher energies with the
-# other thermal model.
-
-fitter_3t.energy_fitting_range = [split_e, energy_fit_range[1]]
-fitter_3t.params["T2_spectrum1"] = "freeze"
-fitter_3t.params["EM2_spectrum1"] = "freeze"
-fitter_3t.params["T3_spectrum1"] = "free"
-fitter_3t.params["EM3_spectrum1"] = "free"
-fitter_3t.fit(tol=tol)
-
-# %%
-# Free everything and fit the whole energy range.
-
-fitter_3t.energy_fitting_range = energy_fit_range
-fitter_3t.params["T2_spectrum1"] = "free"
-fitter_3t.params["EM2_spectrum1"] = "free"
-fitter_3t.fit(tol=tol)
-
-# %%
-# Plotting
-# ********
-
-# plot the result
-plt.figure(figsize=figsize)
-axes, res_axes = fitter_3t.plot()
-y_max_lim = 1.2 * np.max(fitter_3t.data.loaded_spec_data["spectrum1"]["count_rate"])
-for a in axes:
-    a.set_xlim(xlims)
-    a.set_ylim(ylims)
-plt.tight_layout()
+labels = ["T2 [MK]", "EM2 [1e46 cm^-3]", "T3 [MK]", "EM3 [1e46 cm^-3]"]
+plotposts(samples, labels, fixa=False)
 plt.show()
 
 # %%
-# MCMC analysis
+# Spectral plot
 # *************
-#
-# We can also easily run MCMC analysis.
-
-mcmc_result = fitter_3t.run_mcmc(steps_per_walker=1_000)
-fitter_3t.burn_mcmc = 800
-
-# %%
-# We can see the log-probability chain of the walkers.
-
-plt.figure()
-fitter_3t.plot_log_prob_chain()
-plt.ylim([-280, -155])
-plt.tight_layout()
-plt.show()
-
-# %%
-# The corner plot of the walkers.
-
-corner_plot = fitter_3t.corner_mcmc()
-plt.tight_layout()
-plt.show()
-
-# %%
-# And, of course, the final fitted result.
 
 # plot the result
 plt.figure(figsize=figsize)
@@ -411,6 +421,7 @@ plt.show()
 
 # set up fitter 
 fitter_2t1nt = spectral_fitting.get_fitter_object(*filename_phas)
+fitter_2t1nt.energy_fitting_range = energy_fit_range
 # set model
 spectral_fitting.set_double_thermal_single_nonthermal_model(fitter_2t1nt)
 print(fitter_2t1nt.params)
@@ -425,93 +436,135 @@ fitter_2t1nt.params["EM1_spectrum1"] = {"Status":"freeze", "Value":pre_em.value*
 fitter_2t1nt.params["T2_spectrum1"] = {"Value":7, "Bounds":(pre_t.value, 9)}
 fitter_2t1nt.params["EM2_spectrum1"] = {"Value":5.5e-2, "Bounds":(3e-2, 4e-1)}
 
-fitter_2t1nt.params["total_eflux1_spectrum1"] = {"Status":"freeze", "Value":8e-3, "Bounds":(1e-4, 1e-1)}
-fitter_2t1nt.params["index1_spectrum1"] = {"Status":"freeze", "Value":9, "Bounds":(2.1, 13)}
-fitter_2t1nt.params["e_c1_spectrum1"] = {"Status":"freeze", "Value":7.7, "Bounds":(2, 15)}
+fitter_2t1nt.params["total_eflux1_spectrum1"] = {"Status":"free", "Value":8e-3, "Bounds":(1e-4, 1e-1)}
+fitter_2t1nt.params["index1_spectrum1"] = {"Status":"free", "Value":9, "Bounds":(2.1, 13)}
+fitter_2t1nt.params["e_c1_spectrum1"] = {"Status":"free", "Value":7.7, "Bounds":(2, 15)}
 
 fitter_2t1nt.params["C_spectrum1"] = "freeze"
 fitter_2t1nt.params["C_spectrum2"] = {"Status":"freeze", "Value":cb_const}
 
 # %%
-# Fitting
-# *******
-#
-# We will fit the models separately then all together.
-#
-# Start by fitting the first thermal model to the lower energies.
+# Set-up and run the nested sampling
+# **********************************
 
-split_e = 7
-fitter_2t1nt.energy_fitting_range = [energy_fit_range[0], split_e]
-fitter_2t1nt.fit(tol=tol)
+fitter_2t1nt.loglikelihood  = "poisson"
+
+print("Starting to run 'Nestle' for double thermal, single non-thermal model representation.")
+t0 = time()
+fitter_2t1nt.run_nested(code="nestle", nlive=nlive, method='multi', tol=dlogz, callback=nestle.print_progress)
+t1 = time()
+timenestle = (t1-t0)
+print("\nTime taken to run 'Nestle' for double thermal, single non-thermal model is {} seconds.".format(timenestle))
 
 # %%
-# Now fix that lower energy model and fit the higher energies with the
+# Retreive important metrics
+# ==========================
+
+logZnestle_2t1nt = fitter_2t1nt.nestle.logz # value of logZ
+infogainnestle_2t1nt = fitter_2t1nt.nestle.h # value of the information gain in nats
+logZerrnestle_2t1nt = np.sqrt(infogainnestle_2t1nt/nlive) # estimate of the statistcal uncertainty on logZ
+
+print("log(Z) = {} ± {}".format(logZnestle_2t1nt, logZerrnestle_2t1nt))
+print(fitter_2t1nt.nestle.summary())
+
+# %%
+# Convert results to MCMC-like for the fitter
+# ===========================================
+#
+# Since the fitter object was moved to legacy in Sunkit-spex, the nested 
+# sampling result needs to be handled manually in some parts.
+
+samples, value_and_error = samples_and_values(fitter_2t1nt)
+
+# update the parameter table with the nested sampling results
+for c, stat in enumerate(["Value", "Error"]):
+    fitter_2t1nt.params[f"T2_spectrum1",stat] = value_and_error[0][c]
+    fitter_2t1nt.params[f"EM2_spectrum1",stat] = value_and_error[1][c]
+    fitter_2t1nt.params[f"total_eflux1_spectrum1",stat] = value_and_error[2][c]
+    fitter_2t1nt.params[f"index1_spectrum1",stat] = value_and_error[3][c]
+    fitter_2t1nt.params[f"e_c1_spectrum1",stat] = value_and_error[4][c]
+    fitter_2t1nt.params[f"T2_spectrum2",stat] = value_and_error[0][c]
+    fitter_2t1nt.params[f"EM2_spectrum2",stat] = value_and_error[1][c]
+    fitter_2t1nt.params[f"total_eflux1_spectrum2",stat] = value_and_error[2][c]
+    fitter_2t1nt.params[f"index1_spectrum2",stat] = value_and_error[3][c]
+    fitter_2t1nt.params[f"e_c1_spectrum2",stat] = value_and_error[4][c]
+
+# no fit took place so need to update the spectrum 2 pre-flare component manually
+fitter_2t1nt.params["T1_spectrum2"] = {"Value":fitter_2t1nt.params["Value", "T1_spectrum1"]}
+fitter_2t1nt.params["EM1_spectrum2"] = {"Value":fitter_2t1nt.params["Value", "EM1_spectrum1"]} 
+
+# %%
+# Corner plot
+# ***********
+#
+# The result can now plotted.
+
+labels = ["T2 [MK]", "EM2 [1e46 cm^-3]", "F_e [e/s]", "Delta", "E_c [keV]"]
+plotposts(samples, labels, fixa=False)
+plt.show()
+
+# %%
+# Spectral plot
+# *************
+
+# plot the result
+plt.figure(figsize=figsize)
+axes, res_axes = fitter_2t1nt.plot()
+y_max_lim = 1.2 * np.max(fitter_2t1nt.data.loaded_spec_data["spectrum1"]["count_rate"])
+for a in axes:
+    a.set_xlim(xlims)
+    a.set_ylim(ylims)
+plt.tight_layout()
+plt.show()
+
+# %%
+# Results
+# -------
+#
+# I have generally called the three scenarios above in terms of how each 
+# represents the higher energy emission. Therefore, the double thermal 
+# is the "null" hypothesis/scenario, triply thermal is representing the 
+# higher energy emission with a thermal model, and the final with a 
 # non-thermal model.
 
-fitter_2t1nt.energy_fitting_range = [split_e, energy_fit_range[1]]
-fitter_2t1nt.params["total_eflux1_spectrum1"] = "free"
-fitter_2t1nt.params["index1_spectrum1"] = "free"
-fitter_2t1nt.params["e_c1_spectrum1"] = "free"
-fitter_2t1nt.params["T2_spectrum1"] = "freeze"
-fitter_2t1nt.params["EM2_spectrum1"] = "freeze"
-fitter_2t1nt.fit(tol=tol)
-
 # %%
-# Free everything and fit the whole energy range.
+# Evidences
+# *********
 
-fitter_2t1nt.energy_fitting_range = energy_fit_range
-fitter_2t1nt.params["T2_spectrum1"] = "free"
-fitter_2t1nt.params["EM2_spectrum1"] = "free"
-fitter_2t1nt.fit(tol=tol)
-
-# %%
-# Plotting
-# ********
-
-# plot the result
-plt.figure(figsize=figsize)
-axes, res_axes = fitter_2t1nt.plot()
-y_max_lim = 1.2 * np.max(fitter_2t1nt.data.loaded_spec_data["spectrum1"]["count_rate"])
-for a in axes:
-    a.set_xlim(xlims)
-    a.set_ylim(ylims)
-plt.tight_layout()
+plt.figure(figsize=figsize, layout="constrained")
+row_labels = (
+    "Null",
+    "Thermal",
+    "Non-thermal",
+    )
+column_labels = (
+    "Model",
+    "Propbability, ln(Z)",
+    "Information, H",
+    )
+model_names = (
+    "Thermal + Thermal",
+    "Thermal + Thermal + Thermal",
+    "Thermal + Thermal + Non-thermal",
+    )
+lnzs = (f"{v:.2f} +/- {e:.2f}" for (v,e) in zip([logZnestle_2t, logZnestle_3t, logZnestle_2t1nt], [logZerrnestle_2t, logZerrnestle_3t, logZerrnestle_2t1nt]))
+info = (f"{h:.2f}" for h in [infogainnestle_2t, infogainnestle_3t, infogainnestle_2t1nt])
+cell_text = [(m, l, i) for (m, l, i) in zip(model_names, lnzs, info)]
+plt.axis("off")
+plt.table(
+    cellText=cell_text,
+    cellColours=None,
+    cellLoc="center",
+    rowLabels=row_labels,
+    rowColours=None,
+    colLabels=column_labels,
+    colColours=None,
+    colLoc="center",
+    bbox=[0, 0, 1, 1],
+    fontsize=20,
+)
 plt.show()
 
 # %%
-# MCMC analysis
+# Bayes factors
 # *************
-#
-# We can also easily run MCMC analysis.
-
-mcmc_result = fitter_2t1nt.run_mcmc(steps_per_walker=1_000)
-fitter_2t1nt.burn_mcmc = 100
-
-# %%
-# We can see the log-probability chain of the walkers.
-
-plt.figure()
-fitter_2t1nt.plot_log_prob_chain()
-plt.ylim([-200, -155])
-plt.tight_layout()
-plt.show()
-
-# %%
-# The corner plot of the walkers.
-
-corner_plot = fitter_2t1nt.corner_mcmc()
-plt.tight_layout()
-plt.show()
-
-# %%
-# And, of course, the final fitted result.
-
-# plot the result
-plt.figure(figsize=figsize)
-axes, res_axes = fitter_2t1nt.plot()
-y_max_lim = 1.2 * np.max(fitter_2t1nt.data.loaded_spec_data["spectrum1"]["count_rate"])
-for a in axes:
-    a.set_xlim(xlims)
-    a.set_ylim(ylims)
-plt.tight_layout()
-plt.show()
