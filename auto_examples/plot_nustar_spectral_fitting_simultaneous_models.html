@@ -1,0 +1,891 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuSTAR Spectral Fitting: Multiple Spectra &amp; Models &mdash; jdhsrpy 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="/home/runner/work/jdhsrpy/jdhsrpy/docs/styles/svg_width_style.css?v=4fc4a161" />
+
+  
+    <link rel="shortcut icon" href="../_static/nustarbranding_1280_lq_model.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Filter By Any Shape" href="plot_nustar_filter_any_region.html" />
+    <link rel="prev" title="NuSTAR Optical Axis, Source Location, and Deconvolution" href="plot_nustar_oa_and_source.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            jdhsrpy
+              <img src="../_static/nustarbranding_1280_lq.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_nustar_data.html">Downloading and Processing NuSTAR Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_processing.html">Additional Data Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software.html">Additional NuSTAR Software and References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">NuSTAR Publications</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">JDHSRPY Example Gallery</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar.html">Using <code class="docutils literal notranslate"><span class="pre">NuSTAREvt</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_download_sdo_data.html">Downloading SDO Data and Creating Fe18 Proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_multi_maps.html">Plotting NuSTAR and AIA Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_fitting.html">NuSTAR Spectral Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_images.html">Plotting NuSTAR Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_time_profiles.html">Plotting NuSTAR Time Profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_create_a_reg_file.html">Region files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_full_pipeline.html">Full Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filters.html">Using Event Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_oa_and_source.html">NuSTAR Optical Axis, Source Location, and Deconvolution</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NuSTAR Spectral Fitting: Multiple Spectra &amp; Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inspecting-the-spectra">Inspecting the spectra</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#double-thermal-fit">Double thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pre-flare">Pre-flare</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-fitting-range">Choosing the fitting range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-model">Choosing the model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-up-the-parameters">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fitting-the-data-and-plotting">Fitting the data and plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mcmc-analysis">MCMC analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fpma-and-b-scalar">FPMA and B scalar</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#triple-thermal-fit">Triple thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#fitting">Fitting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plotting">Plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">MCMC analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#double-thermal-and-non-thermal-fit">Double thermal and non-thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id3">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">Fitting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">Plotting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">MCMC analysis</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filter_any_region.html">Filter By Any Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_nested_sampling.html">NuSTAR Model Comparison: Nested Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_chip_gap_values.html">Obtaining NuSTAR Chip-gap Values</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">jdhsrpy</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">jdhsrpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">JDHSRPY Example Gallery</a></li>
+      <li class="breadcrumb-item active">NuSTAR Spectral Fitting: Multiple Spectra &amp; Models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/auto_examples/plot_nustar_spectral_fitting_simultaneous_models.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-plot-nustar-spectral-fitting-simultaneous-models-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="nustar-spectral-fitting-multiple-spectra-models">
+<span id="sphx-glr-auto-examples-plot-nustar-spectral-fitting-simultaneous-models-py"></span><h1>NuSTAR Spectral Fitting: Multiple Spectra &amp; Models<a class="headerlink" href="#nustar-spectral-fitting-multiple-spectra-models" title="Link to this heading"></a></h1>
+<p>This example shows the simultaneous spectral fitting of NuSTAR data.</p>
+<p>Different model combinations will be tested on the spectra:</p>
+<ul class="simple">
+<li><p>Double-thermal</p></li>
+<li><p>Triple-thermal</p></li>
+<li><p>Double-thermal and non-thermal</p></li>
+</ul>
+<p>From this analysis, it is found to be more likely than not that the
+Preferred model is the one including the non-thermal emission.</p>
+<p>The main reasons are the poor fitting in the triple-thermal
+representation where the model fitting the higher energies goes
+un-physically high. Additionally, the fit statistic is far better than
+that found from the model fits without the non-thermal component.</p>
+<p>Moreover, fitting just FPMB (since the area used for FPMA could be
+considered as it was closer to the chip-gap) only extends the
+preferability of the model with the non-thermal component.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The number of steps per walker has been reduced from something
+sensible (1,000) to something less time consuming to run this
+example (100). See variable <code class="docutils literal notranslate"><span class="pre">steps_per_walker</span></code>.</p>
+<p>Moreover, the number of burned walkers was decreased from something
+sensible (100 for the double thermal &amp; double thermal+non-thermal
+and 800 for the triple thermal case) to something in keeping with
+the reduced number of steps. See vairable <code class="docutils literal notranslate"><span class="pre">burn_mcmc</span></code>.</p>
+<p>If you want to run this example, I would change these values that
+are defined later in the example.</p>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">ntpath</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span><span class="nn">.</span><span class="nn">request</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">astropy</span><span class="nn">.</span><span class="nn">units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">gridspec</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">TEST_DATA_LOCATION</span><span class="p">,</span> <span class="n">spectral_fitting</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="nn">.</span><span class="nn">nustar_spectrum</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-jdhsrpy-nustar_spectrum sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.nustar_spectrum.nustar_pha_spectrum" title="jdhsrpy.nustar_spectrum.nustar_pha_spectrum"><span class="n">nustar_pha_spectrum</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="nn">.</span><span class="nn">visualize</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-jdhsrpy-visualize sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.visualize.spectrum_plot" title="jdhsrpy.visualize.spectrum_plot"><span class="n">spectrum_plot</span></a><span class="w">
+</span></pre></div></div>
+<p>Download the spectral files.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">file_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">nu80414202001-impulsive</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">nu_files</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.pha</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.arf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.rmf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.pha</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.arf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.rmf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">file_directory</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">filename_phas</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">nu_file</span> <span class="ow">in</span> <span class="n">nu_files</span><span class="p">:</span><span class="w">
+</span>    <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">file_directory</span><span class="p">,</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">nu_file</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">nu_file</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">.pha</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">filename_phas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>This example assumes the user has already obtained the PHA, ARF, and
+RMF files from the NuSTAR data analysis software. See the
+<a class="reference external" href="https://krisun95.github.io/jdhsrpy/setting_up_nustar_data.html">documentation</a>
+for more details.</p>
+<p>At any point below, a user can swap to only using <a class="reference external" href="https://sunkit-spex.readthedocs.io/en/latest/">Sunkit-spex</a>
+if the helper functions are too cryptic or annoying.</p>
+<section id="inspecting-the-spectra">
+<h2>Inspecting the spectra<a class="headerlink" href="#inspecting-the-spectra" title="Link to this heading"></a></h2>
+<p>It is possible to inspect the spectra before continuing with the
+fitting.</p>
+<p>This allows a user to get an idea of things like fitting energy ranges
+and which models to use.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">energy_bins_a</span><span class="p">,</span> <span class="n">flux_a</span><span class="p">,</span> <span class="n">flux_err_a</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-nustar_spectrum sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.nustar_spectrum.nustar_pha_spectrum" title="jdhsrpy.nustar_spectrum.nustar_pha_spectrum"><span class="n">nustar_pha_spectrum</span></a><span class="p">(</span><span class="n">filename_phas</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">energy_bins_b</span><span class="p">,</span> <span class="n">flux_b</span><span class="p">,</span> <span class="n">flux_err_b</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-nustar_spectrum sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.nustar_spectrum.nustar_pha_spectrum" title="jdhsrpy.nustar_spectrum.nustar_pha_spectrum"><span class="n">nustar_pha_spectrum</span></a><span class="p">(</span><span class="n">filename_phas</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">gs</span> <span class="o">=</span> <span class="n">gridspec</span><span class="o">.</span><span class="n">GridSpec</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">axes0</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-visualize sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.visualize.spectrum_plot" title="jdhsrpy.visualize.spectrum_plot"><span class="n">spectrum_plot</span></a><span class="p">(</span><span class="n">energy_bins_a</span><span class="p">,</span> <span class="n">flux_a</span><span class="p">,</span> <span class="n">flux_err_a</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">axes0</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">NuSTAR FPMA PHA Spectrum</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">axes1</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-visualize sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.visualize.spectrum_plot" title="jdhsrpy.visualize.spectrum_plot"><span class="n">spectrum_plot</span></a><span class="p">(</span><span class="n">energy_bins_b</span><span class="p">,</span> <span class="n">flux_b</span><span class="p">,</span> <span class="n">flux_err_b</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">axes1</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">NuSTAR FPMB PHA Spectrum</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_001.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_001.png" alt="NuSTAR FPMA PHA Spectrum, NuSTAR FPMB PHA Spectrum" class = "sphx-glr-single-img"/><p>Let’s make sure the same random processing occur each time this is run
+so we’ll set the random seed for Numpy</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="double-thermal-fit">
+<h2>Double thermal fit<a class="headerlink" href="#double-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with a single thermal model.</p>
+<p>We start by loading in the spectral files using <code class="docutils literal notranslate"><span class="pre">sunkit-spex</span></code> and
+the helper functions in <code class="docutils literal notranslate"><span class="pre">jdhsrpy</span></code>.</p>
+<p>This example only shows using one NuSTAR observation and only from
+FPMA. To include more, it’s just as simple as passing more files in the
+following (e.g. <code class="docutils literal notranslate"><span class="pre">spectral_fitting.get_fitter_object(file1,</span> <span class="pre">file2,</span> <span class="pre">...)</span></code>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<section id="pre-flare">
+<h3>Pre-flare<a class="headerlink" href="#pre-flare" title="Link to this heading"></a></h3>
+<p>To represent any non-flare emission, a pre-flare spectrum was fitted.</p>
+<p>We obtain the following values for the thermal model representation of
+the pre-flare spectra.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pre_t</span> <span class="o">=</span> <span class="mf">4.589272</span> <span class="o">&lt;&lt;</span> <span class="n">u</span><span class="o">.</span><span class="n">MK</span><span class="w">
+</span><span class="n">pre_em</span> <span class="o">=</span> <span class="mf">3.86261e45</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">cm</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-fitting-range">
+<h3>Choosing the fitting range<a class="headerlink" href="#choosing-the-fitting-range" title="Link to this heading"></a></h3>
+<p>Choose a fitting range in keV.</p>
+<p>The fitting range can be changed at any point. E.g., parameters can be
+freed or frozen, the fitting range can be changed, then the fit can be
+run again starting off from where it left off from the previous fit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">energy_fit_range</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span><span class="mf">10.1</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-model">
+<h3>Choosing the model<a class="headerlink" href="#choosing-the-model" title="Link to this heading"></a></h3>
+<p>There are a lot of models to choose from but let’s try a single
+thermal model.</p>
+<p>These helper functions are useful as it will check if there are
+multiple spectra being fitted and then will include a constant factor
+automatically in the model if that’s the case.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_double_thermal_model" title="jdhsrpy.spectral_fitting.set_double_thermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_double_thermal_model</span></a><span class="p">(</span><span class="n">fitter_2t</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                          Status  Value       Bounds       Error
+T1_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum1                 free    1.0  (0.0, None)  (0.0, 0.0)
+T1_spectrum2    tie_T1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum2  tie_EM1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum2    tie_T2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum2  tie_EM2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum2      tie_C_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+</pre></div>
+</div>
+</section>
+<section id="setting-up-the-parameters">
+<h3>Setting up the parameters<a class="headerlink" href="#setting-up-the-parameters" title="Link to this heading"></a></h3>
+<p>For the fitting to start off, we need to provide initial guesses and
+provide bounds for the fitting parameters.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.7</span><span class="p">,</span><span class="mf">1.2</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="fitting-the-data-and-plotting">
+<h3>Fitting the data and plotting<a class="headerlink" href="#fitting-the-data-and-plotting" title="Link to this heading"></a></h3>
+<p>The data can now be fitted and plotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-10</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">xlims</span><span class="p">,</span> <span class="n">ylims</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.6</span><span class="p">,</span><span class="mi">12</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">1e-1</span><span class="p">,</span><span class="mf">7e3</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_002.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_002.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+<section id="mcmc-analysis">
+<h3>MCMC analysis<a class="headerlink" href="#mcmc-analysis" title="Link to this heading"></a></h3>
+<p>We can also easily run MCMC analysis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">steps_per_walker</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span><span class="n">burn_mcmc</span> <span class="o">=</span> <span class="mi">10</span><span class="w">
+</span><span class="n">mcmc_result</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">run_mcmc</span><span class="p">(</span><span class="n">steps_per_walker</span><span class="o">=</span><span class="n">steps_per_walker</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">burn_mcmc</span> <span class="o">=</span> <span class="n">burn_mcmc</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>  0%|          | 0/100 [00:00&lt;?, ?it/s]
+  2%|▏         | 2/100 [00:00&lt;00:06, 15.87it/s]
+  4%|▍         | 4/100 [00:00&lt;00:05, 16.34it/s]
+  6%|▌         | 6/100 [00:00&lt;00:06, 15.62it/s]
+  8%|▊         | 8/100 [00:00&lt;00:06, 15.27it/s]
+ 10%|█         | 10/100 [00:00&lt;00:06, 13.61it/s]
+ 12%|█▏        | 12/100 [00:00&lt;00:06, 13.17it/s]
+ 14%|█▍        | 14/100 [00:00&lt;00:06, 13.58it/s]
+ 16%|█▌        | 16/100 [00:01&lt;00:06, 13.94it/s]
+ 18%|█▊        | 18/100 [00:01&lt;00:05, 13.74it/s]
+ 20%|██        | 20/100 [00:01&lt;00:05, 14.37it/s]
+ 22%|██▏       | 22/100 [00:01&lt;00:05, 14.23it/s]
+ 24%|██▍       | 24/100 [00:01&lt;00:05, 13.68it/s]
+ 26%|██▌       | 26/100 [00:01&lt;00:05, 12.80it/s]
+ 28%|██▊       | 28/100 [00:02&lt;00:05, 12.81it/s]
+ 30%|███       | 30/100 [00:02&lt;00:05, 13.19it/s]
+ 32%|███▏      | 32/100 [00:02&lt;00:04, 14.39it/s]
+ 34%|███▍      | 34/100 [00:02&lt;00:04, 14.49it/s]
+ 36%|███▌      | 36/100 [00:02&lt;00:04, 14.89it/s]
+ 38%|███▊      | 38/100 [00:02&lt;00:04, 14.53it/s]
+ 40%|████      | 40/100 [00:02&lt;00:04, 14.45it/s]
+ 42%|████▏     | 42/100 [00:02&lt;00:04, 14.09it/s]
+ 44%|████▍     | 44/100 [00:03&lt;00:03, 14.73it/s]
+ 46%|████▌     | 46/100 [00:03&lt;00:03, 14.21it/s]
+ 48%|████▊     | 48/100 [00:03&lt;00:03, 13.41it/s]
+ 50%|█████     | 50/100 [00:03&lt;00:03, 12.95it/s]
+ 52%|█████▏    | 52/100 [00:03&lt;00:03, 12.63it/s]
+ 54%|█████▍    | 54/100 [00:03&lt;00:03, 12.61it/s]
+ 56%|█████▌    | 56/100 [00:04&lt;00:03, 11.32it/s]
+ 58%|█████▊    | 58/100 [00:04&lt;00:03, 11.49it/s]
+ 60%|██████    | 60/100 [00:04&lt;00:03, 10.55it/s]
+ 62%|██████▏   | 62/100 [00:04&lt;00:03, 10.95it/s]
+ 64%|██████▍   | 64/100 [00:04&lt;00:03, 11.18it/s]
+ 66%|██████▌   | 66/100 [00:05&lt;00:03,  9.82it/s]
+ 68%|██████▊   | 68/100 [00:05&lt;00:03, 10.21it/s]
+ 70%|███████   | 70/100 [00:05&lt;00:02, 10.81it/s]
+ 72%|███████▏  | 72/100 [00:05&lt;00:02, 11.16it/s]
+ 74%|███████▍  | 74/100 [00:05&lt;00:02, 11.42it/s]
+ 76%|███████▌  | 76/100 [00:05&lt;00:02, 11.46it/s]
+ 78%|███████▊  | 78/100 [00:06&lt;00:01, 11.46it/s]
+ 80%|████████  | 80/100 [00:06&lt;00:01, 11.62it/s]
+ 82%|████████▏ | 82/100 [00:06&lt;00:01, 11.84it/s]
+ 84%|████████▍ | 84/100 [00:06&lt;00:01, 11.97it/s]
+ 86%|████████▌ | 86/100 [00:06&lt;00:01, 12.03it/s]
+ 88%|████████▊ | 88/100 [00:06&lt;00:01, 11.88it/s]
+ 90%|█████████ | 90/100 [00:07&lt;00:00, 11.94it/s]
+ 92%|█████████▏| 92/100 [00:07&lt;00:00, 11.93it/s]
+ 94%|█████████▍| 94/100 [00:07&lt;00:00, 11.74it/s]
+ 96%|█████████▌| 96/100 [00:07&lt;00:00, 11.86it/s]
+ 98%|█████████▊| 98/100 [00:07&lt;00:00, 11.78it/s]
+100%|██████████| 100/100 [00:08&lt;00:00, 11.68it/s]
+100%|██████████| 100/100 [00:08&lt;00:00, 12.50it/s]
+</pre></div>
+</div>
+<p>We can see the log-probability chain of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">plot_log_prob_chain</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">178</span><span class="p">,</span> <span class="o">-</span><span class="mi">155</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_003.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_003.png" alt="plot nustar spectral fitting simultaneous models" class = "sphx-glr-single-img"/><p>The corner plot of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">corner_plot</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">corner_mcmc</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_004.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_004.png" alt="T2_spectrum1 = 8.4e+00$^{+9.9e-02}_{-1.8e-01}$, EM2_spectrum1 = 2.9e-02$^{+3.4e-03}_{-1.9e-03}$, C_spectrum2 = 7.9e-01$^{+2.6e-02}_{-1.7e-02}$, logProb = -1.7e+02$^{+1.2e+00}_{-1.9e+01}$" class = "sphx-glr-single-img"/><p>And, of course, the final fitted result.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_005.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_005.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+<section id="fpma-and-b-scalar">
+<h3>FPMA and B scalar<a class="headerlink" href="#fpma-and-b-scalar" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">cb_const</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+</section>
+<section id="triple-thermal-fit">
+<h2>Triple thermal fit<a class="headerlink" href="#triple-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with two thermal models.</p>
+<p>We’ll be using a lot of the same code as above so let’s go through
+this quicker.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># set up fitter</span><span class="w">
+</span><span class="n">fitter_3t</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span><span class="c1"># set model</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_triple_thermal_model" title="jdhsrpy.spectral_fitting.set_triple_thermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_triple_thermal_model</span></a><span class="p">(</span><span class="n">fitter_3t</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                          Status  Value       Bounds       Error
+T1_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T3_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM3_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum1                 free    1.0  (0.0, None)  (0.0, 0.0)
+T1_spectrum2    tie_T1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum2  tie_EM1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum2    tie_T2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum2  tie_EM2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T3_spectrum2    tie_T3_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM3_spectrum2  tie_EM3_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum2      tie_C_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+</pre></div>
+</div>
+<section id="id1">
+<h3>Setting up the parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">60</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">977</span><span class="p">)</span><span class="p">}</span> <span class="c1"># highest T is 977 MK</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">1e-5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-8</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">cb_const</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="fitting">
+<h3>Fitting<a class="headerlink" href="#fitting" title="Link to this heading"></a></h3>
+<p>We will fit the models separately then all together.</p>
+<p>Start by fitting the first thermal model to the lower energies.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">split_e</span> <span class="o">=</span> <span class="mi">4</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="p">[</span><span class="n">energy_fit_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">split_e</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 6.648813800859128, 0.08836831246987557, 60.0, 1e-05, 1.0, 4.589272, 0.386261, 6.648813800859128, 0.08836831246987557, 60.0, 1e-05, 0.7875229344310711]
+</pre></div>
+</div>
+<p>Now fix that lower energy model and fit the higher energies with the
+other thermal model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_3t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="p">[</span><span class="n">split_e</span><span class="p">,</span> <span class="n">energy_fit_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 6.648813800859128, 0.08836831246987557, 12.125526521819335, 0.0011104192247913286, 1.0, 4.589272, 0.386261, 6.648813800859128, 0.08836831246987557, 12.125526521819335, 0.0011104192247913286, 0.7875229344310711]
+</pre></div>
+</div>
+<p>Free everything and fit the whole energy range.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_3t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 5.658312630148073, 0.09999999999964529, 9.601074350894688, 0.009999999963148203, 1.0, 4.589272, 0.386261, 5.658312630148073, 0.09999999999964529, 9.601074350894688, 0.009999999963148203, 0.7875229344310711]
+</pre></div>
+</div>
+</section>
+<section id="plotting">
+<h3>Plotting<a class="headerlink" href="#plotting" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_006.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_006.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+<section id="id2">
+<h3>MCMC analysis<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>We can also easily run MCMC analysis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mcmc_result</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">run_mcmc</span><span class="p">(</span><span class="n">steps_per_walker</span><span class="o">=</span><span class="n">steps_per_walker</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">burn_mcmc</span> <span class="o">=</span> <span class="n">burn_mcmc</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>  0%|          | 0/100 [00:00&lt;?, ?it/s]
+  2%|▏         | 2/100 [00:00&lt;00:06, 15.05it/s]
+  4%|▍         | 4/100 [00:00&lt;00:05, 17.57it/s]
+  6%|▌         | 6/100 [00:00&lt;00:09,  9.74it/s]
+  8%|▊         | 8/100 [00:00&lt;00:09,  9.91it/s]
+ 10%|█         | 10/100 [00:00&lt;00:09,  9.98it/s]
+ 12%|█▏        | 12/100 [00:01&lt;00:10,  8.60it/s]
+ 13%|█▎        | 13/100 [00:01&lt;00:09,  8.82it/s]
+ 14%|█▍        | 14/100 [00:01&lt;00:10,  7.92it/s]
+ 15%|█▌        | 15/100 [00:01&lt;00:11,  7.64it/s]
+ 16%|█▌        | 16/100 [00:01&lt;00:11,  7.38it/s]
+ 17%|█▋        | 17/100 [00:01&lt;00:11,  7.41it/s]
+ 18%|█▊        | 18/100 [00:02&lt;00:10,  7.59it/s]
+ 20%|██        | 20/100 [00:02&lt;00:09,  8.44it/s]
+ 21%|██        | 21/100 [00:02&lt;00:09,  8.76it/s]
+ 22%|██▏       | 22/100 [00:02&lt;00:09,  8.12it/s]
+ 23%|██▎       | 23/100 [00:02&lt;00:09,  8.12it/s]
+ 24%|██▍       | 24/100 [00:02&lt;00:10,  7.33it/s]
+ 25%|██▌       | 25/100 [00:02&lt;00:10,  7.42it/s]
+ 26%|██▌       | 26/100 [00:03&lt;00:10,  6.89it/s]
+ 27%|██▋       | 27/100 [00:03&lt;00:11,  6.61it/s]
+ 28%|██▊       | 28/100 [00:03&lt;00:10,  7.08it/s]
+ 29%|██▉       | 29/100 [00:03&lt;00:10,  7.01it/s]
+ 31%|███       | 31/100 [00:03&lt;00:08,  7.90it/s]
+ 33%|███▎      | 33/100 [00:03&lt;00:07,  9.17it/s]
+ 34%|███▍      | 34/100 [00:04&lt;00:07,  8.48it/s]
+ 36%|███▌      | 36/100 [00:04&lt;00:07,  8.32it/s]
+ 37%|███▋      | 37/100 [00:04&lt;00:08,  7.63it/s]
+ 38%|███▊      | 38/100 [00:04&lt;00:08,  7.42it/s]
+ 39%|███▉      | 39/100 [00:04&lt;00:08,  7.53it/s]
+ 40%|████      | 40/100 [00:04&lt;00:08,  7.33it/s]
+ 42%|████▏     | 42/100 [00:05&lt;00:06,  9.01it/s]
+ 44%|████▍     | 44/100 [00:05&lt;00:05,  9.72it/s]
+ 45%|████▌     | 45/100 [00:05&lt;00:05,  9.33it/s]
+ 47%|████▋     | 47/100 [00:05&lt;00:05, 10.04it/s]
+ 48%|████▊     | 48/100 [00:05&lt;00:05,  8.72it/s]
+ 49%|████▉     | 49/100 [00:05&lt;00:05,  8.63it/s]
+ 50%|█████     | 50/100 [00:05&lt;00:05,  8.45it/s]
+ 52%|█████▏    | 52/100 [00:06&lt;00:05,  9.53it/s]
+ 54%|█████▍    | 54/100 [00:06&lt;00:05,  8.96it/s]
+ 55%|█████▌    | 55/100 [00:06&lt;00:05,  8.36it/s]
+ 56%|█████▌    | 56/100 [00:06&lt;00:05,  8.27it/s]
+ 57%|█████▋    | 57/100 [00:06&lt;00:05,  7.51it/s]
+ 58%|█████▊    | 58/100 [00:06&lt;00:05,  8.03it/s]
+ 59%|█████▉    | 59/100 [00:07&lt;00:04,  8.25it/s]
+ 60%|██████    | 60/100 [00:07&lt;00:05,  7.04it/s]
+ 61%|██████    | 61/100 [00:07&lt;00:05,  7.57it/s]
+ 63%|██████▎   | 63/100 [00:07&lt;00:04,  8.43it/s]
+ 64%|██████▍   | 64/100 [00:07&lt;00:05,  7.19it/s]
+ 65%|██████▌   | 65/100 [00:07&lt;00:05,  6.76it/s]
+ 66%|██████▌   | 66/100 [00:08&lt;00:04,  7.35it/s]
+ 67%|██████▋   | 67/100 [00:08&lt;00:04,  7.92it/s]
+ 68%|██████▊   | 68/100 [00:08&lt;00:04,  7.97it/s]
+ 69%|██████▉   | 69/100 [00:08&lt;00:04,  7.12it/s]
+ 70%|███████   | 70/100 [00:08&lt;00:04,  6.95it/s]
+ 71%|███████   | 71/100 [00:08&lt;00:04,  6.51it/s]
+ 72%|███████▏  | 72/100 [00:08&lt;00:04,  6.85it/s]
+ 73%|███████▎  | 73/100 [00:09&lt;00:04,  6.70it/s]
+ 74%|███████▍  | 74/100 [00:09&lt;00:03,  6.73it/s]
+ 75%|███████▌  | 75/100 [00:09&lt;00:03,  6.80it/s]
+ 76%|███████▌  | 76/100 [00:09&lt;00:03,  7.20it/s]
+ 77%|███████▋  | 77/100 [00:09&lt;00:03,  6.34it/s]
+ 78%|███████▊  | 78/100 [00:09&lt;00:03,  6.45it/s]
+ 79%|███████▉  | 79/100 [00:09&lt;00:03,  6.41it/s]
+ 80%|████████  | 80/100 [00:10&lt;00:02,  6.79it/s]
+ 81%|████████  | 81/100 [00:10&lt;00:02,  7.09it/s]
+ 82%|████████▏ | 82/100 [00:10&lt;00:02,  7.02it/s]
+ 83%|████████▎ | 83/100 [00:10&lt;00:02,  7.33it/s]
+ 85%|████████▌ | 85/100 [00:10&lt;00:01,  7.70it/s]
+ 87%|████████▋ | 87/100 [00:10&lt;00:01,  8.89it/s]
+ 89%|████████▉ | 89/100 [00:11&lt;00:01,  9.30it/s]
+ 91%|█████████ | 91/100 [00:11&lt;00:00,  9.06it/s]
+ 92%|█████████▏| 92/100 [00:11&lt;00:00,  8.32it/s]
+ 93%|█████████▎| 93/100 [00:11&lt;00:00,  7.63it/s]
+ 95%|█████████▌| 95/100 [00:11&lt;00:00,  8.46it/s]
+ 96%|█████████▌| 96/100 [00:11&lt;00:00,  8.01it/s]
+ 97%|█████████▋| 97/100 [00:12&lt;00:00,  7.21it/s]
+ 98%|█████████▊| 98/100 [00:12&lt;00:00,  7.71it/s]
+ 99%|█████████▉| 99/100 [00:12&lt;00:00,  7.01it/s]
+100%|██████████| 100/100 [00:12&lt;00:00,  6.86it/s]
+100%|██████████| 100/100 [00:12&lt;00:00,  7.93it/s]
+</pre></div>
+</div>
+<p>We can see the log-probability chain of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">plot_log_prob_chain</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">280</span><span class="p">,</span> <span class="o">-</span><span class="mi">155</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_007.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_007.png" alt="plot nustar spectral fitting simultaneous models" class = "sphx-glr-single-img"/><p>The corner plot of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">corner_plot</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">corner_mcmc</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_008.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_008.png" alt="T2_spectrum1 = 2.7e+00$^{+2.6e+00}_{-4.8e-01}$, EM2_spectrum1 = 7.4e-02$^{+2.5e-02}_{-3.5e-02}$, T3_spectrum1 = 8.3e+02$^{+7.7e+01}_{-5.0e+02}$, EM3_spectrum1 = 2.6e-04$^{+7.2e-03}_{-1.1e-04}$, logProb = -3.4e+03$^{+4.6e+02}_{-7.8e+03}$" class = "sphx-glr-single-img"/><p>And, of course, the final fitted result.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_009.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_009.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+</section>
+<section id="double-thermal-and-non-thermal-fit">
+<h2>Double thermal and non-thermal fit<a class="headerlink" href="#double-thermal-and-non-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with one thermal and one non-thermal model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># set up fitter</span><span class="w">
+</span><span class="n">fitter_2t1nt</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span><span class="c1"># set model</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_double_thermal_single_nonthermal_model" title="jdhsrpy.spectral_fitting.set_double_thermal_single_nonthermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_double_thermal_single_nonthermal_model</span></a><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                                            Status  ...       Error
+T1_spectrum1                                  free  ...  (0.0, 0.0)
+EM1_spectrum1                                 free  ...  (0.0, 0.0)
+T2_spectrum1                                  free  ...  (0.0, 0.0)
+EM2_spectrum1                                 free  ...  (0.0, 0.0)
+total_eflux1_spectrum1                        free  ...  (0.0, 0.0)
+index1_spectrum1                              free  ...  (0.0, 0.0)
+e_c1_spectrum1                                free  ...  (0.0, 0.0)
+C_spectrum1                                   free  ...  (0.0, 0.0)
+T1_spectrum2                      tie_T1_spectrum1  ...  (0.0, 0.0)
+EM1_spectrum2                    tie_EM1_spectrum1  ...  (0.0, 0.0)
+T2_spectrum2                      tie_T2_spectrum1  ...  (0.0, 0.0)
+EM2_spectrum2                    tie_EM2_spectrum1  ...  (0.0, 0.0)
+total_eflux1_spectrum2  tie_total_eflux1_spectrum1  ...  (0.0, 0.0)
+index1_spectrum2              tie_index1_spectrum1  ...  (0.0, 0.0)
+e_c1_spectrum2                  tie_e_c1_spectrum1  ...  (0.0, 0.0)
+C_spectrum2                        tie_C_spectrum1  ...  (0.0, 0.0)
+
+[16 rows x 4 columns]
+</pre></div>
+</div>
+<section id="id3">
+<h3>Setting up the parameters<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5.5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">3e-2</span><span class="p">,</span> <span class="mf">4e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">total_eflux1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">8e-3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">index1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">2.1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">e_c1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">7.7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">cb_const</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="id4">
+<h3>Fitting<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>We will fit the models separately then all together.</p>
+<p>Start by fitting the first thermal model to the lower energies.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">split_e</span> <span class="o">=</span> <span class="mi">7</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="p">[</span><span class="n">energy_fit_range</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">split_e</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 6.0312817382845925, 0.14304161759836823, 0.008, 9.0, 7.7, 1.0, 4.589272, 0.386261, 6.0312817382845925, 0.14304161759836823, 0.008, 9.0, 7.7, 0.7875229344310711]
+</pre></div>
+</div>
+<p>Now fix that lower energy model and fit the higher energies with the
+non-thermal model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="p">[</span><span class="n">split_e</span><span class="p">,</span> <span class="n">energy_fit_range</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">total_eflux1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">index1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">e_c1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 6.0312817382845925, 0.14304161759836823, 0.017929101015124696, 9.552427355298907, 6.432033732068472, 1.0, 4.589272, 0.386261, 6.0312817382845925, 0.14304161759836823, 0.017929101015124696, 9.552427355298907, 6.432033732068472, 0.7875229344310711]
+</pre></div>
+</div>
+<p>Free everything and fit the whole energy range.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">tol</span><span class="o">=</span><span class="n">tol</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>[4.589272, 0.386261, 6.485348283560249, 0.09306664508696341, 0.010043169871584209, 9.873150351783433, 6.934014081719424, 1.0, 4.589272, 0.386261, 6.485348283560249, 0.09306664508696341, 0.010043169871584209, 9.873150351783433, 6.934014081719424, 0.7875229344310711]
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>Plotting<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_010.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_010.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+<section id="id6">
+<h3>MCMC analysis<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>We can also easily run MCMC analysis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mcmc_result</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">run_mcmc</span><span class="p">(</span><span class="n">steps_per_walker</span><span class="o">=</span><span class="n">steps_per_walker</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">burn_mcmc</span> <span class="o">=</span> <span class="n">burn_mcmc</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>  0%|          | 0/100 [00:00&lt;?, ?it/s]
+  1%|          | 1/100 [00:00&lt;00:29,  3.31it/s]
+  2%|▏         | 2/100 [00:00&lt;00:35,  2.76it/s]
+  3%|▎         | 3/100 [00:01&lt;00:39,  2.43it/s]
+  4%|▍         | 4/100 [00:01&lt;00:41,  2.30it/s]
+  5%|▌         | 5/100 [00:02&lt;00:44,  2.14it/s]
+  6%|▌         | 6/100 [00:02&lt;00:48,  1.92it/s]
+  7%|▋         | 7/100 [00:03&lt;00:49,  1.88it/s]
+  8%|▊         | 8/100 [00:03&lt;00:49,  1.87it/s]
+  9%|▉         | 9/100 [00:04&lt;00:48,  1.87it/s]
+ 10%|█         | 10/100 [00:04&lt;00:48,  1.84it/s]
+ 11%|█         | 11/100 [00:05&lt;00:46,  1.93it/s]
+ 12%|█▏        | 12/100 [00:05&lt;00:45,  1.91it/s]
+ 13%|█▎        | 13/100 [00:06&lt;00:45,  1.89it/s]
+ 14%|█▍        | 14/100 [00:07&lt;00:47,  1.81it/s]
+ 15%|█▌        | 15/100 [00:07&lt;00:48,  1.74it/s]
+ 16%|█▌        | 16/100 [00:08&lt;00:49,  1.70it/s]
+ 17%|█▋        | 17/100 [00:08&lt;00:49,  1.69it/s]
+ 18%|█▊        | 18/100 [00:09&lt;00:49,  1.67it/s]
+ 19%|█▉        | 19/100 [00:10&lt;00:48,  1.66it/s]
+ 20%|██        | 20/100 [00:10&lt;00:49,  1.61it/s]
+ 21%|██        | 21/100 [00:11&lt;00:48,  1.61it/s]
+ 22%|██▏       | 22/100 [00:12&lt;00:47,  1.64it/s]
+ 23%|██▎       | 23/100 [00:12&lt;00:47,  1.63it/s]
+ 24%|██▍       | 24/100 [00:13&lt;00:46,  1.64it/s]
+ 25%|██▌       | 25/100 [00:13&lt;00:45,  1.64it/s]
+ 26%|██▌       | 26/100 [00:14&lt;00:44,  1.65it/s]
+ 27%|██▋       | 27/100 [00:15&lt;00:44,  1.64it/s]
+ 28%|██▊       | 28/100 [00:15&lt;00:44,  1.63it/s]
+ 29%|██▉       | 29/100 [00:16&lt;00:44,  1.61it/s]
+ 30%|███       | 30/100 [00:17&lt;00:43,  1.60it/s]
+ 31%|███       | 31/100 [00:17&lt;00:43,  1.60it/s]
+ 32%|███▏      | 32/100 [00:18&lt;00:42,  1.59it/s]
+ 33%|███▎      | 33/100 [00:18&lt;00:42,  1.59it/s]
+ 34%|███▍      | 34/100 [00:19&lt;00:41,  1.59it/s]
+ 35%|███▌      | 35/100 [00:20&lt;00:40,  1.61it/s]
+ 36%|███▌      | 36/100 [00:20&lt;00:39,  1.60it/s]
+ 37%|███▋      | 37/100 [00:21&lt;00:39,  1.61it/s]
+ 38%|███▊      | 38/100 [00:22&lt;00:38,  1.61it/s]
+ 39%|███▉      | 39/100 [00:22&lt;00:38,  1.60it/s]
+ 40%|████      | 40/100 [00:23&lt;00:38,  1.57it/s]
+ 41%|████      | 41/100 [00:23&lt;00:36,  1.62it/s]
+ 42%|████▏     | 42/100 [00:24&lt;00:36,  1.61it/s]
+ 43%|████▎     | 43/100 [00:25&lt;00:35,  1.59it/s]
+ 44%|████▍     | 44/100 [00:25&lt;00:35,  1.60it/s]
+ 45%|████▌     | 45/100 [00:26&lt;00:34,  1.59it/s]
+ 46%|████▌     | 46/100 [00:27&lt;00:33,  1.60it/s]
+ 47%|████▋     | 47/100 [00:27&lt;00:33,  1.59it/s]
+ 48%|████▊     | 48/100 [00:28&lt;00:32,  1.59it/s]
+ 49%|████▉     | 49/100 [00:28&lt;00:32,  1.58it/s]
+ 50%|█████     | 50/100 [00:29&lt;00:31,  1.59it/s]
+ 51%|█████     | 51/100 [00:30&lt;00:30,  1.60it/s]
+ 52%|█████▏    | 52/100 [00:30&lt;00:29,  1.61it/s]
+ 53%|█████▎    | 53/100 [00:31&lt;00:29,  1.61it/s]
+ 54%|█████▍    | 54/100 [00:32&lt;00:28,  1.62it/s]
+ 55%|█████▌    | 55/100 [00:32&lt;00:26,  1.67it/s]
+ 56%|█████▌    | 56/100 [00:33&lt;00:26,  1.66it/s]
+ 57%|█████▋    | 57/100 [00:33&lt;00:25,  1.66it/s]
+ 58%|█████▊    | 58/100 [00:34&lt;00:25,  1.65it/s]
+ 59%|█████▉    | 59/100 [00:34&lt;00:24,  1.70it/s]
+ 60%|██████    | 60/100 [00:35&lt;00:23,  1.73it/s]
+ 61%|██████    | 61/100 [00:35&lt;00:21,  1.81it/s]
+ 62%|██████▏   | 62/100 [00:36&lt;00:21,  1.75it/s]
+ 63%|██████▎   | 63/100 [00:37&lt;00:21,  1.71it/s]
+ 64%|██████▍   | 64/100 [00:37&lt;00:21,  1.67it/s]
+ 65%|██████▌   | 65/100 [00:38&lt;00:21,  1.61it/s]
+ 66%|██████▌   | 66/100 [00:39&lt;00:21,  1.60it/s]
+ 67%|██████▋   | 67/100 [00:39&lt;00:20,  1.59it/s]
+ 68%|██████▊   | 68/100 [00:40&lt;00:19,  1.66it/s]
+ 69%|██████▉   | 69/100 [00:40&lt;00:18,  1.64it/s]
+ 70%|███████   | 70/100 [00:41&lt;00:17,  1.68it/s]
+ 71%|███████   | 71/100 [00:42&lt;00:16,  1.76it/s]
+ 72%|███████▏  | 72/100 [00:42&lt;00:16,  1.71it/s]
+ 73%|███████▎  | 73/100 [00:43&lt;00:15,  1.74it/s]
+ 74%|███████▍  | 74/100 [00:43&lt;00:15,  1.69it/s]
+ 75%|███████▌  | 75/100 [00:44&lt;00:14,  1.71it/s]
+ 76%|███████▌  | 76/100 [00:44&lt;00:13,  1.72it/s]
+ 77%|███████▋  | 77/100 [00:45&lt;00:13,  1.73it/s]
+ 78%|███████▊  | 78/100 [00:46&lt;00:12,  1.74it/s]
+ 79%|███████▉  | 79/100 [00:46&lt;00:11,  1.82it/s]
+ 80%|████████  | 80/100 [00:47&lt;00:11,  1.80it/s]
+ 81%|████████  | 81/100 [00:47&lt;00:11,  1.72it/s]
+ 82%|████████▏ | 82/100 [00:48&lt;00:10,  1.74it/s]
+ 83%|████████▎ | 83/100 [00:49&lt;00:09,  1.70it/s]
+ 84%|████████▍ | 84/100 [00:49&lt;00:09,  1.73it/s]
+ 85%|████████▌ | 85/100 [00:50&lt;00:08,  1.81it/s]
+ 86%|████████▌ | 86/100 [00:50&lt;00:07,  1.80it/s]
+ 87%|████████▋ | 87/100 [00:51&lt;00:07,  1.78it/s]
+ 88%|████████▊ | 88/100 [00:51&lt;00:06,  1.74it/s]
+ 89%|████████▉ | 89/100 [00:52&lt;00:05,  1.89it/s]
+ 90%|█████████ | 90/100 [00:52&lt;00:05,  1.82it/s]
+ 91%|█████████ | 91/100 [00:53&lt;00:05,  1.76it/s]
+ 92%|█████████▏| 92/100 [00:53&lt;00:04,  1.83it/s]
+ 93%|█████████▎| 93/100 [00:54&lt;00:04,  1.74it/s]
+ 94%|█████████▍| 94/100 [00:55&lt;00:03,  1.67it/s]
+ 95%|█████████▌| 95/100 [00:55&lt;00:02,  1.76it/s]
+ 96%|█████████▌| 96/100 [00:56&lt;00:02,  1.74it/s]
+ 97%|█████████▋| 97/100 [00:56&lt;00:01,  1.68it/s]
+ 98%|█████████▊| 98/100 [00:57&lt;00:01,  1.64it/s]
+ 99%|█████████▉| 99/100 [00:58&lt;00:00,  1.63it/s]
+100%|██████████| 100/100 [00:58&lt;00:00,  1.68it/s]
+100%|██████████| 100/100 [00:58&lt;00:00,  1.70it/s]
+</pre></div>
+</div>
+<p>We can see the log-probability chain of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">plot_log_prob_chain</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">200</span><span class="p">,</span> <span class="o">-</span><span class="mi">155</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_011.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_011.png" alt="plot nustar spectral fitting simultaneous models" class = "sphx-glr-single-img"/><p>The corner plot of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">corner_plot</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">corner_mcmc</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_012.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_012.png" alt="T2_spectrum1 = 6.4e+00$^{+1.9e-01}_{-2.6e-01}$, EM2_spectrum1 = 9.9e-02$^{+2.7e-02}_{-1.3e-02}$, total_eflux1_spectrum1 = 1.0e-02$^{+2.5e-03}_{-2.0e-03}$, index1_spectrum1 = 9.8e+00$^{+9.0e-01}_{-7.3e-01}$, e_c1_spectrum1 = 7.0e+00$^{+3.1e-01}_{-2.2e-01}$, logProb = -1.6e+02$^{+1.5e+00}_{-2.6e+00}$" class = "sphx-glr-single-img"/><p>And, of course, the final fitted result.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_013.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_simultaneous_models_013.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (4 minutes 35.048 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-plot-nustar-spectral-fitting-simultaneous-models-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/bdf39c28c51faa3536826a8f2fe26e17/plot_nustar_spectral_fitting_simultaneous_models.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_nustar_spectral_fitting_simultaneous_models.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/c50ba32d7071475b70e522f8ef76201c/plot_nustar_spectral_fitting_simultaneous_models.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_nustar_spectral_fitting_simultaneous_models.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/8dd8b3219d09283bf6d6e706801df908/plot_nustar_spectral_fitting_simultaneous_models.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_nustar_spectral_fitting_simultaneous_models.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="plot_nustar_oa_and_source.html" class="btn btn-neutral float-left" title="NuSTAR Optical Axis, Source Location, and Deconvolution" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plot_nustar_filter_any_region.html" class="btn btn-neutral float-right" title="Filter By Any Shape" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Kris Cooper as part of the Jessie Duncan HSR Collaboration.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

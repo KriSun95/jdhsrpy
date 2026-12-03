@@ -1,0 +1,918 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuSTAR Spectral Fitting &mdash; jdhsrpy 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="/home/runner/work/jdhsrpy/jdhsrpy/docs/styles/svg_width_style.css?v=4fc4a161" />
+
+  
+    <link rel="shortcut icon" href="../_static/nustarbranding_1280_lq_model.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Plotting NuSTAR Images" href="plot_nustar_images.html" />
+    <link rel="prev" title="Plotting NuSTAR and AIA Images" href="plot_multi_maps.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            jdhsrpy
+              <img src="../_static/nustarbranding_1280_lq.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_nustar_data.html">Downloading and Processing NuSTAR Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_processing.html">Additional Data Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software.html">Additional NuSTAR Software and References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">NuSTAR Publications</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">JDHSRPY Example Gallery</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar.html">Using <code class="docutils literal notranslate"><span class="pre">NuSTAREvt</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_download_sdo_data.html">Downloading SDO Data and Creating Fe18 Proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_multi_maps.html">Plotting NuSTAR and AIA Images</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NuSTAR Spectral Fitting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inspecting-the-spectrum">Inspecting the spectrum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-the-fitting">Setting up the fitting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-fitting-range">Choosing the fitting range</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-model">Choosing the model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-the-parameters">Setting up the parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fitting-the-data-and-plotting">Fitting the data and plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mcmc-analysis">MCMC analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_images.html">Plotting NuSTAR Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_time_profiles.html">Plotting NuSTAR Time Profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_create_a_reg_file.html">Region files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_full_pipeline.html">Full Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filters.html">Using Event Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_oa_and_source.html">NuSTAR Optical Axis, Source Location, and Deconvolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_fitting_simultaneous_models.html">NuSTAR Spectral Fitting: Multiple Spectra &amp; Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filter_any_region.html">Filter By Any Shape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_nested_sampling.html">NuSTAR Model Comparison: Nested Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_chip_gap_values.html">Obtaining NuSTAR Chip-gap Values</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">jdhsrpy</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">jdhsrpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">JDHSRPY Example Gallery</a></li>
+      <li class="breadcrumb-item active">NuSTAR Spectral Fitting</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/auto_examples/plot_nustar_spectral_fitting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-plot-nustar-spectral-fitting-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="nustar-spectral-fitting">
+<span id="sphx-glr-auto-examples-plot-nustar-spectral-fitting-py"></span><h1>NuSTAR Spectral Fitting<a class="headerlink" href="#nustar-spectral-fitting" title="Link to this heading"></a></h1>
+<p>This example shows the spectral fitting of NuSTAR data.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">ntpath</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span><span class="nn">.</span><span class="nn">request</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">TEST_DATA_LOCATION</span><span class="p">,</span> <span class="n">spectral_fitting</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="nn">.</span><span class="nn">nustar_spectrum</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-jdhsrpy-nustar_spectrum sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.nustar_spectrum.nustar_pha_spectrum" title="jdhsrpy.nustar_spectrum.nustar_pha_spectrum"><span class="n">nustar_pha_spectrum</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="nn">.</span><span class="nn">visualize</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-jdhsrpy-visualize sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.visualize.spectrum_plot" title="jdhsrpy.visualize.spectrum_plot"><span class="n">spectrum_plot</span></a><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>/home/runner/work/jdhsrpy/jdhsrpy/jdhsrpy/spectral_fitting.py:3: SunpyDeprecationWarning: The legacy module has been deprecated since version 0.4 and will be removed in a future version.
+  from sunkit_spex.legacy.fitting.fitter import Fitter
+
+Files Downloaded:   0%|          | 0/1 [00:00&lt;?, ?file/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:   0%|          | 0.00/9.88M [00:00&lt;?, ?B/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:   0%|          | 1.02k/9.88M [00:00&lt;26:58, 6.10kB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:   1%|▏         | 131k/9.88M [00:00&lt;00:20, 468kB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:   4%|▎         | 350k/9.88M [00:00&lt;00:09, 1.04MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  11%|█         | 1.11M/9.88M [00:00&lt;00:03, 2.82MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  25%|██▌       | 2.49M/9.88M [00:00&lt;00:01, 5.69MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  43%|████▎     | 4.24M/9.88M [00:00&lt;00:00, 9.00MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  53%|█████▎    | 5.22M/9.88M [00:00&lt;00:00, 7.80MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  62%|██████▏   | 6.08M/9.88M [00:01&lt;00:00, 6.11MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  69%|██████▉   | 6.80M/9.88M [00:01&lt;00:00, 4.84MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  75%|███████▍  | 7.38M/9.88M [00:01&lt;00:00, 3.65MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  79%|███████▉  | 7.84M/9.88M [00:01&lt;00:00, 3.38MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  83%|████████▎ | 8.24M/9.88M [00:02&lt;00:00, 2.96MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  87%|████████▋ | 8.58M/9.88M [00:02&lt;00:00, 2.78MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  90%|████████▉ | 8.89M/9.88M [00:02&lt;00:00, 2.65MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  93%|█████████▎| 9.17M/9.88M [00:02&lt;00:00, 2.62MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  96%|█████████▌| 9.44M/9.88M [00:02&lt;00:00, 2.51MB/s]
+
+sunkit_spex.chianti_cont_1_250_v71.sav:  98%|█████████▊| 9.69M/9.88M [00:02&lt;00:00, 2.14MB/s]
+
+
+Files Downloaded: 100%|██████████| 1/1 [00:03&lt;00:00,  3.24s/file]
+Files Downloaded: 100%|██████████| 1/1 [00:03&lt;00:00,  3.24s/file]
+
+Files Downloaded:   0%|          | 0/1 [00:00&lt;?, ?file/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   0%|          | 0.00/23.6M [00:00&lt;?, ?B/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   0%|          | 1.02k/23.6M [00:00&lt;1:03:24, 6.21kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   0%|          | 115k/23.6M [00:00&lt;00:57, 407kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   1%|          | 284k/23.6M [00:00&lt;00:27, 838kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   3%|▎         | 695k/23.6M [00:00&lt;00:12, 1.79MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   5%|▍         | 1.11M/23.6M [00:00&lt;00:09, 2.34MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   6%|▋         | 1.50M/23.6M [00:00&lt;00:08, 2.66MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   8%|▊         | 1.78M/23.6M [00:00&lt;00:08, 2.66MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:   9%|▉         | 2.21M/23.6M [00:01&lt;00:06, 3.08MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  11%|█         | 2.52M/23.6M [00:01&lt;00:06, 3.09MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  12%|█▏        | 2.89M/23.6M [00:01&lt;00:06, 3.21MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  14%|█▍        | 3.28M/23.6M [00:01&lt;00:06, 3.36MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  16%|█▌        | 3.71M/23.6M [00:01&lt;00:05, 3.52MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  18%|█▊        | 4.14M/23.6M [00:01&lt;00:05, 3.68MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  20%|█▉        | 4.62M/23.6M [00:01&lt;00:04, 3.95MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  21%|██▏       | 5.06M/23.6M [00:01&lt;00:04, 3.99MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  23%|██▎       | 5.47M/23.6M [00:01&lt;00:04, 4.02MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  25%|██▌       | 5.96M/23.6M [00:01&lt;00:04, 4.05MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  27%|██▋       | 6.43M/23.6M [00:02&lt;00:04, 4.19MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  30%|██▉       | 7.04M/23.6M [00:02&lt;00:03, 4.70MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  32%|███▏      | 7.51M/23.6M [00:02&lt;00:03, 4.48MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  34%|███▍      | 7.98M/23.6M [00:02&lt;00:03, 4.42MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  37%|███▋      | 8.69M/23.6M [00:02&lt;00:02, 5.14MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  39%|███▉      | 9.21M/23.6M [00:02&lt;00:02, 5.05MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  41%|████      | 9.73M/23.6M [00:02&lt;00:02, 5.06MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  44%|████▎     | 10.3M/23.6M [00:02&lt;00:02, 5.29MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  46%|████▌     | 10.8M/23.6M [00:03&lt;00:03, 3.98MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  48%|████▊     | 11.3M/23.6M [00:03&lt;00:03, 3.11MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  49%|████▉     | 11.7M/23.6M [00:03&lt;00:04, 2.77MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  51%|█████     | 12.0M/23.6M [00:03&lt;00:04, 2.50MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  52%|█████▏    | 12.3M/23.6M [00:03&lt;00:04, 2.39MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  53%|█████▎    | 12.5M/23.6M [00:03&lt;00:04, 2.32MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  54%|█████▍    | 12.8M/23.6M [00:03&lt;00:04, 2.19MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  55%|█████▌    | 13.0M/23.6M [00:04&lt;00:04, 2.21MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  56%|█████▌    | 13.2M/23.6M [00:04&lt;00:04, 2.16MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  57%|█████▋    | 13.4M/23.6M [00:04&lt;00:04, 2.17MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  58%|█████▊    | 13.7M/23.6M [00:04&lt;00:04, 2.11MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  59%|█████▊    | 13.9M/23.6M [00:04&lt;00:04, 2.01MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  60%|█████▉    | 14.1M/23.6M [00:04&lt;00:04, 2.15MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  61%|██████    | 14.4M/23.6M [00:04&lt;00:04, 2.22MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  62%|██████▏   | 14.6M/23.6M [00:04&lt;00:04, 2.18MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  63%|██████▎   | 14.8M/23.6M [00:04&lt;00:04, 2.20MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  64%|██████▍   | 15.1M/23.6M [00:05&lt;00:03, 2.21MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  65%|██████▍   | 15.3M/23.6M [00:05&lt;00:03, 2.29MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  66%|██████▌   | 15.6M/23.6M [00:05&lt;00:03, 2.27MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  67%|██████▋   | 15.8M/23.6M [00:05&lt;00:03, 2.29MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  68%|██████▊   | 16.1M/23.6M [00:05&lt;00:03, 2.34MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  69%|██████▉   | 16.3M/23.6M [00:05&lt;00:03, 2.24MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  70%|███████   | 16.5M/23.6M [00:05&lt;00:03, 2.20MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  71%|███████   | 16.8M/23.6M [00:05&lt;00:02, 2.27MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  72%|███████▏  | 17.1M/23.6M [00:05&lt;00:02, 2.31MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  73%|███████▎  | 17.3M/23.6M [00:06&lt;00:02, 2.38MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  74%|███████▍  | 17.6M/23.6M [00:06&lt;00:02, 2.36MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  75%|███████▌  | 17.8M/23.6M [00:06&lt;00:02, 2.37MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  77%|███████▋  | 18.1M/23.6M [00:06&lt;00:02, 2.41MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  78%|███████▊  | 18.4M/23.6M [00:06&lt;00:02, 2.45MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  79%|███████▉  | 18.6M/23.6M [00:06&lt;00:02, 2.32MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  80%|███████▉  | 18.9M/23.6M [00:06&lt;00:02, 2.27MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  81%|████████  | 19.1M/23.6M [00:06&lt;00:02, 1.67MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  82%|████████▏ | 19.3M/23.6M [00:07&lt;00:02, 1.78MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  83%|████████▎ | 19.5M/23.6M [00:07&lt;00:02, 1.64MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  83%|████████▎ | 19.7M/23.6M [00:07&lt;00:02, 1.49MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  84%|████████▍ | 19.9M/23.6M [00:07&lt;00:02, 1.49MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  85%|████████▍ | 20.0M/23.6M [00:07&lt;00:02, 1.39MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  86%|████████▌ | 20.2M/23.6M [00:07&lt;00:02, 1.45MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  86%|████████▋ | 20.4M/23.6M [00:07&lt;00:02, 1.51MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  87%|████████▋ | 20.6M/23.6M [00:07&lt;00:02, 1.40MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  88%|████████▊ | 20.7M/23.6M [00:08&lt;00:02, 1.18MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  89%|████████▊ | 20.9M/23.6M [00:08&lt;00:01, 1.42MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  89%|████████▉ | 21.1M/23.6M [00:08&lt;00:01, 1.44MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  90%|████████▉ | 21.2M/23.6M [00:08&lt;00:01, 1.44MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  91%|█████████ | 21.4M/23.6M [00:08&lt;00:01, 1.52MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  91%|█████████▏| 21.6M/23.6M [00:08&lt;00:01, 1.52MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  92%|█████████▏| 21.7M/23.6M [00:08&lt;00:01, 1.53MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  93%|█████████▎| 21.9M/23.6M [00:08&lt;00:01, 1.54MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  93%|█████████▎| 22.0M/23.6M [00:09&lt;00:01, 1.21MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  94%|█████████▍| 22.2M/23.6M [00:09&lt;00:01, 1.12MB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  94%|█████████▍| 22.3M/23.6M [00:09&lt;00:01, 975kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  95%|█████████▍| 22.4M/23.6M [00:09&lt;00:01, 991kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  95%|█████████▌| 22.5M/23.6M [00:09&lt;00:01, 840kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  96%|█████████▌| 22.6M/23.6M [00:09&lt;00:01, 739kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  96%|█████████▌| 22.7M/23.6M [00:09&lt;00:01, 634kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  96%|█████████▋| 22.8M/23.6M [00:10&lt;00:01, 510kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  97%|█████████▋| 22.8M/23.6M [00:10&lt;00:01, 545kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  97%|█████████▋| 22.9M/23.6M [00:10&lt;00:01, 503kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  97%|█████████▋| 23.0M/23.6M [00:10&lt;00:01, 458kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  97%|█████████▋| 23.0M/23.6M [00:10&lt;00:01, 409kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  98%|█████████▊| 23.0M/23.6M [00:10&lt;00:01, 388kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  98%|█████████▊| 23.1M/23.6M [00:11&lt;00:01, 368kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  98%|█████████▊| 23.1M/23.6M [00:11&lt;00:01, 371kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  98%|█████████▊| 23.2M/23.6M [00:11&lt;00:01, 381kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  98%|█████████▊| 23.2M/23.6M [00:11&lt;00:01, 295kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  99%|█████████▊| 23.3M/23.6M [00:11&lt;00:00, 362kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  99%|█████████▊| 23.3M/23.6M [00:11&lt;00:00, 354kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  99%|█████████▉| 23.4M/23.6M [00:11&lt;00:00, 339kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  99%|█████████▉| 23.4M/23.6M [00:12&lt;00:00, 343kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav:  99%|█████████▉| 23.5M/23.6M [00:12&lt;00:00, 281kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav: 100%|█████████▉| 23.5M/23.6M [00:12&lt;00:00, 337kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav: 100%|█████████▉| 23.6M/23.6M [00:12&lt;00:00, 323kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav: 100%|█████████▉| 23.6M/23.6M [00:12&lt;00:00, 323kB/s]
+
+sunkit_spex.chianti_lines_1_10_v71.sav: 100%|█████████▉| 23.6M/23.6M [00:12&lt;00:00, 316kB/s]
+
+
+Files Downloaded: 100%|██████████| 1/1 [00:12&lt;00:00, 13.00s/file]
+Files Downloaded: 100%|██████████| 1/1 [00:12&lt;00:00, 13.00s/file]
+
+Files Downloaded:   0%|          | 0/1 [00:00&lt;?, ?file/s]
+
+sunkit_spex.xray_abun_file.genx:   0%|          | 0.00/2.03k [00:00&lt;?, ?B/s]
+
+sunkit_spex.xray_abun_file.genx:  20%|██        | 409/2.03k [00:00&lt;00:00, 2.07kB/s]
+
+
+Files Downloaded: 100%|██████████| 1/1 [00:00&lt;00:00,  2.33file/s]
+Files Downloaded: 100%|██████████| 1/1 [00:00&lt;00:00,  2.33file/s]
+</pre></div>
+</div>
+<p>Download the spectral files.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu20619003001A06_cl_grade0_sr.pha</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">filename_pha</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename_pha</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename_pha</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu20619003001A06_cl_grade0_sr.arf</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">filename_arf</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename_arf</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename_arf</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu20619003001A06_cl_grade0_sr.rmf</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">filename_rmf</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">url</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename_rmf</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename_rmf</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>This example assumes the user has already obtained the PHA, ARF, and
+RMF files from the NuSTAR data analysis software. See the
+<a class="reference external" href="https://krisun95.github.io/jdhsrpy/setting_up_nustar_data.html">documentation</a>
+for more details.</p>
+<p>At any point below, a user can swap to only using <a class="reference external" href="https://sunkit-spex.readthedocs.io/en/latest/">Sunkit-spex</a>
+if the helper functions are too cryptic or annoying.</p>
+<section id="inspecting-the-spectrum">
+<h2>Inspecting the spectrum<a class="headerlink" href="#inspecting-the-spectrum" title="Link to this heading"></a></h2>
+<p>It is possible to inspect the spectrum before continuing with the
+fitting.</p>
+<p>This allows a user to get an idea of things like fitting energy ranges
+and which models to use.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">energy_bins</span><span class="p">,</span> <span class="n">flux</span><span class="p">,</span> <span class="n">flux_err</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-nustar_spectrum sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.nustar_spectrum.nustar_pha_spectrum" title="jdhsrpy.nustar_spectrum.nustar_pha_spectrum"><span class="n">nustar_pha_spectrum</span></a><span class="p">(</span><span class="n">filename_pha</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-visualize sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.visualize.spectrum_plot" title="jdhsrpy.visualize.spectrum_plot"><span class="n">spectrum_plot</span></a><span class="p">(</span><span class="n">energy_bins</span><span class="p">,</span> <span class="n">flux</span><span class="p">,</span> <span class="n">flux_err</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">NuSTAR PHA Spectrum</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_001.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_001.png" alt="NuSTAR PHA Spectrum" class = "sphx-glr-single-img"/><p>Let’s make sure the same random processing occur each time this is run
+so we’ll set the random seed for Numpy</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="setting-up-the-fitting">
+<h2>Setting up the fitting<a class="headerlink" href="#setting-up-the-fitting" title="Link to this heading"></a></h2>
+<p>We start by loading in the spectral files using <code class="docutils literal notranslate"><span class="pre">sunkit-spex</span></code> and
+the helper functions in <code class="docutils literal notranslate"><span class="pre">jdhsrpy</span></code>.</p>
+<p>This example only shows using one NuSTAR observation and only from
+FPMA. To include more, it’s just as simple as passing more files in the
+following (e.g. <code class="docutils literal notranslate"><span class="pre">spectral_fitting.get_fitter_object(file1,</span> <span class="pre">file2,</span> <span class="pre">...)</span></code>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="n">filename_pha</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>The above is the equivalent of the following when using Sunkit-spex
+directly.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">sunkit_spex</span><span class="nn">.</span><span class="nn">legacy</span><span class="nn">.</span><span class="nn">fitting</span><span class="nn">.</span><span class="nn">fitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fitter</span><span class="w">
+</span><span class="w">
+</span><span class="n">equivalent_fitter</span> <span class="o">=</span> <span class="n">Fitter</span><span class="p">(</span><span class="w">
+</span>    <span class="n">pha_file</span><span class="o">=</span><span class="p">[</span><span class="w">
+</span>        <span class="n">filename_pha</span><span class="p">,</span><span class="w">
+</span>    <span class="p">]</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-fitting-range">
+<h2>Choosing the fitting range<a class="headerlink" href="#choosing-the-fitting-range" title="Link to this heading"></a></h2>
+<p>Choose a fitting range in keV.</p>
+<p>The fitting range can be changed at any point. E.g., parameters can be
+freed or frozen, the fitting range can be changed, then the fit can be
+run again starting off from where it left off from the previous fit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">]</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-model">
+<h2>Choosing the model<a class="headerlink" href="#choosing-the-model" title="Link to this heading"></a></h2>
+<p>There are a lot of models to choose from but let’s try a single
+thermal model.</p>
+<p>These helper functions are useful as it will check if there are
+multiple spectra being fitted and then will include a constant factor
+automatically in the model if that’s the case.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_single_thermal_model" title="jdhsrpy.spectral_fitting.set_single_thermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_single_thermal_model</span></a><span class="p">(</span><span class="n">fitter</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>              Status  Value       Bounds       Error
+T1_spectrum1    free    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum1   free    1.0  (0.0, None)  (0.0, 0.0)
+</pre></div>
+</div>
+</section>
+<section id="setting-up-the-parameters">
+<h2>Setting up the parameters<a class="headerlink" href="#setting-up-the-parameters" title="Link to this heading"></a></h2>
+<p>For the fitting to start off, we need to provide initial guesses and
+provide bounds for the fitting parameters.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mf">1.1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span> <span class="mf">9e-1</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mf">5e-1</span><span class="p">,</span> <span class="mf">5e0</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="fitting-the-data-and-plotting">
+<h2>Fitting the data and plotting<a class="headerlink" href="#fitting-the-data-and-plotting" title="Link to this heading"></a></h2>
+<p>The data can now be fitted and plotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="p">[</span><span class="mf">1e-1</span><span class="p">,</span> <span class="n">y_max_lim</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_002.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_002.png" alt="Spectrum 1" class = "sphx-glr-single-img"/></section>
+<section id="mcmc-analysis">
+<h2>MCMC analysis<a class="headerlink" href="#mcmc-analysis" title="Link to this heading"></a></h2>
+<p>We can also easily run MCMC analysis.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mcmc_result</span> <span class="o">=</span> <span class="n">fitter</span><span class="o">.</span><span class="n">run_mcmc</span><span class="p">(</span><span class="n">steps_per_walker</span><span class="o">=</span><span class="mi">1_000</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter</span><span class="o">.</span><span class="n">burn_mcmc</span> <span class="o">=</span> <span class="mi">100</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>  0%|          | 0/1000 [00:00&lt;?, ?it/s]
+  0%|          | 3/1000 [00:00&lt;00:33, 29.40it/s]
+  1%|          | 6/1000 [00:00&lt;00:34, 29.06it/s]
+  1%|          | 9/1000 [00:00&lt;00:34, 28.83it/s]
+  1%|          | 12/1000 [00:00&lt;00:35, 27.92it/s]
+  2%|▏         | 15/1000 [00:00&lt;00:35, 28.14it/s]
+  2%|▏         | 18/1000 [00:00&lt;00:34, 28.36it/s]
+  2%|▏         | 21/1000 [00:00&lt;00:34, 28.49it/s]
+  2%|▏         | 24/1000 [00:00&lt;00:34, 28.41it/s]
+  3%|▎         | 27/1000 [00:00&lt;00:34, 28.22it/s]
+  3%|▎         | 30/1000 [00:01&lt;00:34, 28.45it/s]
+  3%|▎         | 33/1000 [00:01&lt;00:33, 28.67it/s]
+  4%|▎         | 36/1000 [00:01&lt;00:33, 28.64it/s]
+  4%|▍         | 39/1000 [00:01&lt;00:33, 28.51it/s]
+  4%|▍         | 42/1000 [00:01&lt;00:34, 28.11it/s]
+  4%|▍         | 45/1000 [00:01&lt;00:33, 28.35it/s]
+  5%|▍         | 48/1000 [00:01&lt;00:33, 28.59it/s]
+  5%|▌         | 51/1000 [00:01&lt;00:32, 28.79it/s]
+  5%|▌         | 54/1000 [00:01&lt;00:35, 26.76it/s]
+  6%|▌         | 57/1000 [00:02&lt;00:37, 25.41it/s]
+  6%|▌         | 60/1000 [00:02&lt;00:36, 25.91it/s]
+  6%|▋         | 63/1000 [00:02&lt;00:35, 26.57it/s]
+  7%|▋         | 66/1000 [00:02&lt;00:34, 27.22it/s]
+  7%|▋         | 69/1000 [00:02&lt;00:34, 27.19it/s]
+  7%|▋         | 72/1000 [00:02&lt;00:33, 27.50it/s]
+  8%|▊         | 75/1000 [00:02&lt;00:33, 27.87it/s]
+  8%|▊         | 78/1000 [00:02&lt;00:32, 27.98it/s]
+  8%|▊         | 81/1000 [00:02&lt;00:32, 27.98it/s]
+  8%|▊         | 84/1000 [00:03&lt;00:32, 28.08it/s]
+  9%|▊         | 87/1000 [00:03&lt;00:32, 28.18it/s]
+  9%|▉         | 90/1000 [00:03&lt;00:32, 28.18it/s]
+  9%|▉         | 93/1000 [00:03&lt;00:32, 28.29it/s]
+ 10%|▉         | 96/1000 [00:03&lt;00:31, 28.40it/s]
+ 10%|▉         | 99/1000 [00:03&lt;00:32, 27.84it/s]
+ 10%|█         | 102/1000 [00:03&lt;00:32, 27.78it/s]
+ 10%|█         | 105/1000 [00:03&lt;00:32, 27.77it/s]
+ 11%|█         | 108/1000 [00:03&lt;00:32, 27.80it/s]
+ 11%|█         | 111/1000 [00:03&lt;00:31, 27.80it/s]
+ 11%|█▏        | 114/1000 [00:04&lt;00:31, 27.86it/s]
+ 12%|█▏        | 117/1000 [00:04&lt;00:31, 27.81it/s]
+ 12%|█▏        | 120/1000 [00:04&lt;00:31, 27.71it/s]
+ 12%|█▏        | 123/1000 [00:04&lt;00:31, 27.63it/s]
+ 13%|█▎        | 126/1000 [00:04&lt;00:32, 27.13it/s]
+ 13%|█▎        | 129/1000 [00:04&lt;00:31, 27.45it/s]
+ 13%|█▎        | 132/1000 [00:04&lt;00:31, 27.50it/s]
+ 14%|█▎        | 135/1000 [00:04&lt;00:31, 27.34it/s]
+ 14%|█▍        | 138/1000 [00:04&lt;00:31, 27.28it/s]
+ 14%|█▍        | 141/1000 [00:05&lt;00:31, 27.46it/s]
+ 14%|█▍        | 144/1000 [00:05&lt;00:31, 27.51it/s]
+ 15%|█▍        | 147/1000 [00:05&lt;00:30, 27.52it/s]
+ 15%|█▌        | 150/1000 [00:05&lt;00:30, 27.60it/s]
+ 15%|█▌        | 153/1000 [00:05&lt;00:31, 27.20it/s]
+ 16%|█▌        | 156/1000 [00:05&lt;00:30, 27.39it/s]
+ 16%|█▌        | 159/1000 [00:05&lt;00:30, 27.62it/s]
+ 16%|█▌        | 162/1000 [00:05&lt;00:30, 27.45it/s]
+ 16%|█▋        | 165/1000 [00:05&lt;00:30, 27.36it/s]
+ 17%|█▋        | 168/1000 [00:06&lt;00:30, 27.46it/s]
+ 17%|█▋        | 171/1000 [00:06&lt;00:30, 27.47it/s]
+ 17%|█▋        | 174/1000 [00:06&lt;00:30, 27.42it/s]
+ 18%|█▊        | 177/1000 [00:06&lt;00:30, 27.27it/s]
+ 18%|█▊        | 180/1000 [00:06&lt;00:30, 27.21it/s]
+ 18%|█▊        | 183/1000 [00:06&lt;00:30, 26.69it/s]
+ 19%|█▊        | 186/1000 [00:06&lt;00:30, 26.80it/s]
+ 19%|█▉        | 189/1000 [00:06&lt;00:30, 26.99it/s]
+ 19%|█▉        | 192/1000 [00:06&lt;00:29, 27.16it/s]
+ 20%|█▉        | 195/1000 [00:07&lt;00:29, 27.27it/s]
+ 20%|█▉        | 198/1000 [00:07&lt;00:29, 27.37it/s]
+ 20%|██        | 201/1000 [00:07&lt;00:29, 27.54it/s]
+ 20%|██        | 204/1000 [00:07&lt;00:28, 27.49it/s]
+ 21%|██        | 207/1000 [00:07&lt;00:28, 27.36it/s]
+ 21%|██        | 210/1000 [00:07&lt;00:29, 26.97it/s]
+ 21%|██▏       | 213/1000 [00:07&lt;00:29, 27.08it/s]
+ 22%|██▏       | 216/1000 [00:07&lt;00:28, 27.35it/s]
+ 22%|██▏       | 219/1000 [00:07&lt;00:28, 27.53it/s]
+ 22%|██▏       | 222/1000 [00:08&lt;00:28, 27.65it/s]
+ 22%|██▎       | 225/1000 [00:08&lt;00:27, 27.82it/s]
+ 23%|██▎       | 228/1000 [00:08&lt;00:27, 27.84it/s]
+ 23%|██▎       | 231/1000 [00:08&lt;00:27, 27.69it/s]
+ 23%|██▎       | 234/1000 [00:08&lt;00:27, 27.69it/s]
+ 24%|██▎       | 237/1000 [00:08&lt;00:28, 27.24it/s]
+ 24%|██▍       | 240/1000 [00:08&lt;00:27, 27.22it/s]
+ 24%|██▍       | 243/1000 [00:08&lt;00:27, 27.57it/s]
+ 25%|██▍       | 246/1000 [00:08&lt;00:27, 27.86it/s]
+ 25%|██▍       | 249/1000 [00:09&lt;00:26, 27.92it/s]
+ 25%|██▌       | 252/1000 [00:09&lt;00:26, 27.96it/s]
+ 26%|██▌       | 255/1000 [00:09&lt;00:26, 27.68it/s]
+ 26%|██▌       | 258/1000 [00:09&lt;00:27, 26.96it/s]
+ 26%|██▌       | 261/1000 [00:09&lt;00:28, 25.57it/s]
+ 26%|██▋       | 264/1000 [00:09&lt;00:28, 25.42it/s]
+ 27%|██▋       | 267/1000 [00:09&lt;00:28, 26.11it/s]
+ 27%|██▋       | 270/1000 [00:09&lt;00:27, 26.49it/s]
+ 27%|██▋       | 273/1000 [00:09&lt;00:27, 26.86it/s]
+ 28%|██▊       | 276/1000 [00:10&lt;00:26, 27.19it/s]
+ 28%|██▊       | 279/1000 [00:10&lt;00:26, 27.29it/s]
+ 28%|██▊       | 282/1000 [00:10&lt;00:26, 27.42it/s]
+ 28%|██▊       | 285/1000 [00:10&lt;00:25, 27.52it/s]
+ 29%|██▉       | 288/1000 [00:10&lt;00:25, 27.48it/s]
+ 29%|██▉       | 291/1000 [00:10&lt;00:25, 27.29it/s]
+ 29%|██▉       | 294/1000 [00:10&lt;00:26, 26.81it/s]
+ 30%|██▉       | 297/1000 [00:10&lt;00:25, 27.17it/s]
+ 30%|███       | 300/1000 [00:10&lt;00:25, 27.46it/s]
+ 30%|███       | 303/1000 [00:11&lt;00:25, 27.55it/s]
+ 31%|███       | 306/1000 [00:11&lt;00:25, 27.33it/s]
+ 31%|███       | 309/1000 [00:11&lt;00:24, 27.74it/s]
+ 31%|███       | 312/1000 [00:11&lt;00:24, 27.95it/s]
+ 32%|███▏      | 315/1000 [00:11&lt;00:24, 27.75it/s]
+ 32%|███▏      | 318/1000 [00:11&lt;00:24, 27.63it/s]
+ 32%|███▏      | 321/1000 [00:11&lt;00:24, 27.46it/s]
+ 32%|███▏      | 324/1000 [00:11&lt;00:24, 27.34it/s]
+ 33%|███▎      | 327/1000 [00:11&lt;00:24, 27.45it/s]
+ 33%|███▎      | 330/1000 [00:11&lt;00:24, 27.54it/s]
+ 33%|███▎      | 333/1000 [00:12&lt;00:24, 27.66it/s]
+ 34%|███▎      | 336/1000 [00:12&lt;00:23, 27.80it/s]
+ 34%|███▍      | 339/1000 [00:12&lt;00:23, 27.91it/s]
+ 34%|███▍      | 342/1000 [00:12&lt;00:23, 27.90it/s]
+ 34%|███▍      | 345/1000 [00:12&lt;00:23, 28.13it/s]
+ 35%|███▍      | 348/1000 [00:12&lt;00:23, 27.52it/s]
+ 35%|███▌      | 351/1000 [00:12&lt;00:23, 27.60it/s]
+ 35%|███▌      | 354/1000 [00:12&lt;00:23, 27.74it/s]
+ 36%|███▌      | 357/1000 [00:12&lt;00:23, 27.77it/s]
+ 36%|███▌      | 360/1000 [00:13&lt;00:23, 27.77it/s]
+ 36%|███▋      | 363/1000 [00:13&lt;00:22, 28.01it/s]
+ 37%|███▋      | 366/1000 [00:13&lt;00:22, 28.05it/s]
+ 37%|███▋      | 369/1000 [00:13&lt;00:22, 27.96it/s]
+ 37%|███▋      | 372/1000 [00:13&lt;00:22, 28.05it/s]
+ 38%|███▊      | 375/1000 [00:13&lt;00:22, 28.01it/s]
+ 38%|███▊      | 378/1000 [00:13&lt;00:22, 27.34it/s]
+ 38%|███▊      | 381/1000 [00:13&lt;00:22, 27.53it/s]
+ 38%|███▊      | 384/1000 [00:13&lt;00:22, 27.56it/s]
+ 39%|███▊      | 387/1000 [00:14&lt;00:22, 27.70it/s]
+ 39%|███▉      | 390/1000 [00:14&lt;00:21, 27.84it/s]
+ 39%|███▉      | 393/1000 [00:14&lt;00:21, 27.89it/s]
+ 40%|███▉      | 396/1000 [00:14&lt;00:21, 28.01it/s]
+ 40%|███▉      | 399/1000 [00:14&lt;00:21, 28.12it/s]
+ 40%|████      | 402/1000 [00:14&lt;00:21, 28.24it/s]
+ 40%|████      | 405/1000 [00:14&lt;00:21, 27.89it/s]
+ 41%|████      | 408/1000 [00:14&lt;00:21, 27.85it/s]
+ 41%|████      | 411/1000 [00:14&lt;00:21, 27.85it/s]
+ 41%|████▏     | 414/1000 [00:15&lt;00:21, 27.83it/s]
+ 42%|████▏     | 417/1000 [00:15&lt;00:20, 28.05it/s]
+ 42%|████▏     | 420/1000 [00:15&lt;00:20, 28.37it/s]
+ 42%|████▏     | 423/1000 [00:15&lt;00:20, 28.58it/s]
+ 43%|████▎     | 426/1000 [00:15&lt;00:20, 28.42it/s]
+ 43%|████▎     | 429/1000 [00:15&lt;00:21, 26.10it/s]
+ 43%|████▎     | 432/1000 [00:15&lt;00:22, 25.49it/s]
+ 44%|████▎     | 435/1000 [00:15&lt;00:21, 26.34it/s]
+ 44%|████▍     | 438/1000 [00:15&lt;00:21, 26.62it/s]
+ 44%|████▍     | 441/1000 [00:16&lt;00:20, 26.96it/s]
+ 44%|████▍     | 444/1000 [00:16&lt;00:20, 27.26it/s]
+ 45%|████▍     | 447/1000 [00:16&lt;00:20, 27.56it/s]
+ 45%|████▌     | 450/1000 [00:16&lt;00:19, 27.90it/s]
+ 45%|████▌     | 453/1000 [00:16&lt;00:19, 27.92it/s]
+ 46%|████▌     | 456/1000 [00:16&lt;00:19, 28.05it/s]
+ 46%|████▌     | 459/1000 [00:16&lt;00:19, 27.94it/s]
+ 46%|████▌     | 462/1000 [00:16&lt;00:19, 27.23it/s]
+ 47%|████▋     | 466/1000 [00:16&lt;00:19, 28.09it/s]
+ 47%|████▋     | 469/1000 [00:17&lt;00:18, 27.96it/s]
+ 47%|████▋     | 472/1000 [00:17&lt;00:19, 27.69it/s]
+ 48%|████▊     | 475/1000 [00:17&lt;00:19, 27.42it/s]
+ 48%|████▊     | 478/1000 [00:17&lt;00:19, 27.19it/s]
+ 48%|████▊     | 481/1000 [00:17&lt;00:19, 27.09it/s]
+ 48%|████▊     | 484/1000 [00:17&lt;00:19, 27.01it/s]
+ 49%|████▊     | 487/1000 [00:17&lt;00:19, 26.56it/s]
+ 49%|████▉     | 490/1000 [00:17&lt;00:19, 26.09it/s]
+ 49%|████▉     | 493/1000 [00:17&lt;00:19, 26.44it/s]
+ 50%|████▉     | 496/1000 [00:18&lt;00:18, 26.84it/s]
+ 50%|████▉     | 499/1000 [00:18&lt;00:18, 26.95it/s]
+ 50%|█████     | 502/1000 [00:18&lt;00:18, 26.96it/s]
+ 50%|█████     | 505/1000 [00:18&lt;00:18, 27.07it/s]
+ 51%|█████     | 508/1000 [00:18&lt;00:18, 27.05it/s]
+ 51%|█████     | 511/1000 [00:18&lt;00:18, 26.90it/s]
+ 51%|█████▏    | 514/1000 [00:18&lt;00:18, 26.75it/s]
+ 52%|█████▏    | 517/1000 [00:18&lt;00:18, 26.49it/s]
+ 52%|█████▏    | 520/1000 [00:18&lt;00:18, 26.63it/s]
+ 52%|█████▏    | 523/1000 [00:19&lt;00:17, 26.84it/s]
+ 53%|█████▎    | 526/1000 [00:19&lt;00:17, 27.10it/s]
+ 53%|█████▎    | 529/1000 [00:19&lt;00:17, 27.24it/s]
+ 53%|█████▎    | 532/1000 [00:19&lt;00:17, 26.92it/s]
+ 54%|█████▎    | 535/1000 [00:19&lt;00:17, 26.76it/s]
+ 54%|█████▍    | 538/1000 [00:19&lt;00:17, 26.76it/s]
+ 54%|█████▍    | 541/1000 [00:19&lt;00:17, 26.92it/s]
+ 54%|█████▍    | 544/1000 [00:19&lt;00:17, 26.66it/s]
+ 55%|█████▍    | 547/1000 [00:19&lt;00:17, 26.64it/s]
+ 55%|█████▌    | 550/1000 [00:20&lt;00:16, 26.58it/s]
+ 55%|█████▌    | 553/1000 [00:20&lt;00:16, 26.64it/s]
+ 56%|█████▌    | 556/1000 [00:20&lt;00:18, 23.98it/s]
+ 56%|█████▌    | 559/1000 [00:20&lt;00:17, 24.54it/s]
+ 56%|█████▌    | 562/1000 [00:20&lt;00:17, 25.11it/s]
+ 56%|█████▋    | 565/1000 [00:20&lt;00:16, 25.61it/s]
+ 57%|█████▋    | 568/1000 [00:20&lt;00:16, 25.93it/s]
+ 57%|█████▋    | 571/1000 [00:20&lt;00:16, 25.77it/s]
+ 57%|█████▋    | 574/1000 [00:20&lt;00:16, 26.10it/s]
+ 58%|█████▊    | 577/1000 [00:21&lt;00:16, 26.34it/s]
+ 58%|█████▊    | 580/1000 [00:21&lt;00:15, 26.62it/s]
+ 58%|█████▊    | 583/1000 [00:21&lt;00:15, 26.82it/s]
+ 59%|█████▊    | 586/1000 [00:21&lt;00:15, 26.96it/s]
+ 59%|█████▉    | 589/1000 [00:21&lt;00:15, 26.96it/s]
+ 59%|█████▉    | 592/1000 [00:21&lt;00:15, 27.02it/s]
+ 60%|█████▉    | 595/1000 [00:21&lt;00:14, 27.20it/s]
+ 60%|█████▉    | 598/1000 [00:21&lt;00:14, 26.88it/s]
+ 60%|██████    | 601/1000 [00:21&lt;00:14, 26.90it/s]
+ 60%|██████    | 604/1000 [00:22&lt;00:14, 27.06it/s]
+ 61%|██████    | 607/1000 [00:22&lt;00:14, 27.10it/s]
+ 61%|██████    | 610/1000 [00:22&lt;00:14, 27.00it/s]
+ 61%|██████▏   | 613/1000 [00:22&lt;00:14, 27.11it/s]
+ 62%|██████▏   | 616/1000 [00:22&lt;00:14, 27.06it/s]
+ 62%|██████▏   | 619/1000 [00:22&lt;00:14, 26.72it/s]
+ 62%|██████▏   | 622/1000 [00:22&lt;00:14, 26.67it/s]
+ 62%|██████▎   | 625/1000 [00:22&lt;00:14, 26.52it/s]
+ 63%|██████▎   | 628/1000 [00:22&lt;00:13, 26.79it/s]
+ 63%|██████▎   | 631/1000 [00:23&lt;00:13, 26.85it/s]
+ 63%|██████▎   | 634/1000 [00:23&lt;00:13, 26.98it/s]
+ 64%|██████▎   | 637/1000 [00:23&lt;00:13, 26.87it/s]
+ 64%|██████▍   | 640/1000 [00:23&lt;00:13, 27.04it/s]
+ 64%|██████▍   | 643/1000 [00:23&lt;00:13, 27.03it/s]
+ 65%|██████▍   | 646/1000 [00:23&lt;00:13, 27.17it/s]
+ 65%|██████▍   | 649/1000 [00:23&lt;00:12, 27.23it/s]
+ 65%|██████▌   | 652/1000 [00:23&lt;00:12, 26.83it/s]
+ 66%|██████▌   | 655/1000 [00:23&lt;00:12, 26.88it/s]
+ 66%|██████▌   | 658/1000 [00:24&lt;00:12, 27.07it/s]
+ 66%|██████▌   | 661/1000 [00:24&lt;00:12, 27.27it/s]
+ 66%|██████▋   | 664/1000 [00:24&lt;00:12, 27.25it/s]
+ 67%|██████▋   | 667/1000 [00:24&lt;00:12, 27.37it/s]
+ 67%|██████▋   | 670/1000 [00:24&lt;00:12, 27.44it/s]
+ 67%|██████▋   | 673/1000 [00:24&lt;00:11, 27.64it/s]
+ 68%|██████▊   | 676/1000 [00:24&lt;00:11, 27.61it/s]
+ 68%|██████▊   | 679/1000 [00:24&lt;00:11, 27.16it/s]
+ 68%|██████▊   | 682/1000 [00:24&lt;00:11, 27.10it/s]
+ 68%|██████▊   | 685/1000 [00:25&lt;00:11, 27.33it/s]
+ 69%|██████▉   | 688/1000 [00:25&lt;00:11, 27.55it/s]
+ 69%|██████▉   | 691/1000 [00:25&lt;00:11, 27.90it/s]
+ 69%|██████▉   | 694/1000 [00:25&lt;00:10, 28.10it/s]
+ 70%|██████▉   | 697/1000 [00:25&lt;00:10, 28.08it/s]
+ 70%|███████   | 700/1000 [00:25&lt;00:10, 27.74it/s]
+ 70%|███████   | 703/1000 [00:25&lt;00:10, 27.68it/s]
+ 71%|███████   | 706/1000 [00:25&lt;00:10, 27.48it/s]
+ 71%|███████   | 709/1000 [00:25&lt;00:10, 27.15it/s]
+ 71%|███████   | 712/1000 [00:26&lt;00:10, 27.60it/s]
+ 72%|███████▏  | 715/1000 [00:26&lt;00:10, 27.75it/s]
+ 72%|███████▏  | 718/1000 [00:26&lt;00:10, 27.72it/s]
+ 72%|███████▏  | 721/1000 [00:26&lt;00:10, 27.63it/s]
+ 72%|███████▏  | 724/1000 [00:26&lt;00:11, 25.09it/s]
+ 73%|███████▎  | 727/1000 [00:26&lt;00:10, 25.49it/s]
+ 73%|███████▎  | 730/1000 [00:26&lt;00:10, 25.93it/s]
+ 73%|███████▎  | 733/1000 [00:26&lt;00:10, 26.22it/s]
+ 74%|███████▎  | 736/1000 [00:26&lt;00:10, 26.05it/s]
+ 74%|███████▍  | 739/1000 [00:27&lt;00:09, 26.61it/s]
+ 74%|███████▍  | 742/1000 [00:27&lt;00:09, 26.92it/s]
+ 74%|███████▍  | 745/1000 [00:27&lt;00:09, 26.98it/s]
+ 75%|███████▍  | 748/1000 [00:27&lt;00:09, 27.15it/s]
+ 75%|███████▌  | 751/1000 [00:27&lt;00:09, 27.25it/s]
+ 75%|███████▌  | 754/1000 [00:27&lt;00:09, 27.24it/s]
+ 76%|███████▌  | 757/1000 [00:27&lt;00:08, 27.08it/s]
+ 76%|███████▌  | 760/1000 [00:27&lt;00:08, 26.99it/s]
+ 76%|███████▋  | 763/1000 [00:27&lt;00:08, 26.41it/s]
+ 77%|███████▋  | 766/1000 [00:28&lt;00:08, 26.61it/s]
+ 77%|███████▋  | 769/1000 [00:28&lt;00:08, 26.79it/s]
+ 77%|███████▋  | 772/1000 [00:28&lt;00:08, 27.03it/s]
+ 78%|███████▊  | 775/1000 [00:28&lt;00:08, 27.26it/s]
+ 78%|███████▊  | 778/1000 [00:28&lt;00:08, 27.53it/s]
+ 78%|███████▊  | 781/1000 [00:28&lt;00:07, 27.70it/s]
+ 78%|███████▊  | 784/1000 [00:28&lt;00:07, 27.79it/s]
+ 79%|███████▊  | 787/1000 [00:28&lt;00:07, 27.27it/s]
+ 79%|███████▉  | 790/1000 [00:28&lt;00:07, 27.20it/s]
+ 79%|███████▉  | 793/1000 [00:29&lt;00:07, 27.45it/s]
+ 80%|███████▉  | 796/1000 [00:29&lt;00:07, 27.60it/s]
+ 80%|███████▉  | 799/1000 [00:29&lt;00:07, 27.72it/s]
+ 80%|████████  | 802/1000 [00:29&lt;00:07, 25.49it/s]
+ 80%|████████  | 805/1000 [00:29&lt;00:07, 25.59it/s]
+ 81%|████████  | 808/1000 [00:29&lt;00:07, 26.27it/s]
+ 81%|████████  | 811/1000 [00:29&lt;00:07, 26.55it/s]
+ 81%|████████▏ | 814/1000 [00:29&lt;00:06, 26.86it/s]
+ 82%|████████▏ | 817/1000 [00:29&lt;00:06, 26.74it/s]
+ 82%|████████▏ | 820/1000 [00:30&lt;00:06, 27.25it/s]
+ 82%|████████▏ | 823/1000 [00:30&lt;00:06, 27.65it/s]
+ 83%|████████▎ | 826/1000 [00:30&lt;00:06, 27.87it/s]
+ 83%|████████▎ | 829/1000 [00:30&lt;00:06, 28.02it/s]
+ 83%|████████▎ | 832/1000 [00:30&lt;00:06, 27.98it/s]
+ 84%|████████▎ | 835/1000 [00:30&lt;00:05, 27.97it/s]
+ 84%|████████▍ | 838/1000 [00:30&lt;00:05, 28.10it/s]
+ 84%|████████▍ | 841/1000 [00:30&lt;00:05, 28.09it/s]
+ 84%|████████▍ | 844/1000 [00:30&lt;00:05, 28.14it/s]
+ 85%|████████▍ | 847/1000 [00:31&lt;00:05, 27.81it/s]
+ 85%|████████▌ | 850/1000 [00:31&lt;00:05, 28.21it/s]
+ 85%|████████▌ | 853/1000 [00:31&lt;00:05, 28.41it/s]
+ 86%|████████▌ | 856/1000 [00:31&lt;00:05, 28.43it/s]
+ 86%|████████▌ | 859/1000 [00:31&lt;00:04, 28.47it/s]
+ 86%|████████▌ | 862/1000 [00:31&lt;00:04, 28.44it/s]
+ 86%|████████▋ | 865/1000 [00:31&lt;00:04, 28.38it/s]
+ 87%|████████▋ | 868/1000 [00:31&lt;00:04, 28.24it/s]
+ 87%|████████▋ | 871/1000 [00:31&lt;00:04, 28.28it/s]
+ 87%|████████▋ | 874/1000 [00:31&lt;00:04, 27.96it/s]
+ 88%|████████▊ | 877/1000 [00:32&lt;00:04, 28.20it/s]
+ 88%|████████▊ | 880/1000 [00:32&lt;00:04, 27.92it/s]
+ 88%|████████▊ | 883/1000 [00:32&lt;00:04, 28.19it/s]
+ 89%|████████▊ | 886/1000 [00:32&lt;00:04, 28.41it/s]
+ 89%|████████▉ | 889/1000 [00:32&lt;00:03, 28.47it/s]
+ 89%|████████▉ | 892/1000 [00:32&lt;00:03, 28.54it/s]
+ 90%|████████▉ | 895/1000 [00:32&lt;00:03, 28.80it/s]
+ 90%|████████▉ | 898/1000 [00:32&lt;00:03, 29.04it/s]
+ 90%|█████████ | 901/1000 [00:32&lt;00:03, 29.04it/s]
+ 90%|█████████ | 904/1000 [00:33&lt;00:03, 28.77it/s]
+ 91%|█████████ | 907/1000 [00:33&lt;00:03, 28.89it/s]
+ 91%|█████████ | 910/1000 [00:33&lt;00:03, 28.92it/s]
+ 91%|█████████▏| 913/1000 [00:33&lt;00:03, 28.90it/s]
+ 92%|█████████▏| 916/1000 [00:33&lt;00:02, 28.96it/s]
+ 92%|█████████▏| 919/1000 [00:33&lt;00:02, 28.94it/s]
+ 92%|█████████▏| 922/1000 [00:33&lt;00:02, 28.74it/s]
+ 92%|█████████▎| 925/1000 [00:33&lt;00:02, 28.84it/s]
+ 93%|█████████▎| 928/1000 [00:33&lt;00:02, 28.70it/s]
+ 93%|█████████▎| 931/1000 [00:33&lt;00:02, 28.38it/s]
+ 93%|█████████▎| 934/1000 [00:34&lt;00:02, 27.87it/s]
+ 94%|█████████▎| 937/1000 [00:34&lt;00:02, 27.81it/s]
+ 94%|█████████▍| 940/1000 [00:34&lt;00:02, 27.78it/s]
+ 94%|█████████▍| 943/1000 [00:34&lt;00:02, 27.79it/s]
+ 95%|█████████▍| 946/1000 [00:34&lt;00:01, 27.82it/s]
+ 95%|█████████▍| 949/1000 [00:34&lt;00:01, 27.82it/s]
+ 95%|█████████▌| 952/1000 [00:34&lt;00:01, 27.89it/s]
+ 96%|█████████▌| 955/1000 [00:34&lt;00:01, 27.78it/s]
+ 96%|█████████▌| 958/1000 [00:34&lt;00:01, 27.72it/s]
+ 96%|█████████▌| 961/1000 [00:35&lt;00:01, 27.32it/s]
+ 96%|█████████▋| 964/1000 [00:35&lt;00:01, 27.59it/s]
+ 97%|█████████▋| 967/1000 [00:35&lt;00:01, 27.88it/s]
+ 97%|█████████▋| 970/1000 [00:35&lt;00:01, 28.08it/s]
+ 97%|█████████▋| 973/1000 [00:35&lt;00:00, 28.22it/s]
+ 98%|█████████▊| 976/1000 [00:35&lt;00:00, 28.36it/s]
+ 98%|█████████▊| 979/1000 [00:35&lt;00:00, 28.48it/s]
+ 98%|█████████▊| 982/1000 [00:35&lt;00:00, 28.52it/s]
+ 98%|█████████▊| 985/1000 [00:35&lt;00:00, 28.28it/s]
+ 99%|█████████▉| 988/1000 [00:36&lt;00:00, 28.02it/s]
+ 99%|█████████▉| 991/1000 [00:36&lt;00:00, 27.75it/s]
+ 99%|█████████▉| 994/1000 [00:36&lt;00:00, 28.09it/s]
+100%|█████████▉| 997/1000 [00:36&lt;00:00, 28.50it/s]
+100%|██████████| 1000/1000 [00:36&lt;00:00, 28.69it/s]
+100%|██████████| 1000/1000 [00:36&lt;00:00, 27.44it/s]
+</pre></div>
+</div>
+<p>We can see the log-probability chain of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter</span><span class="o">.</span><span class="n">plot_log_prob_chain</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mi">80</span><span class="p">,</span> <span class="o">-</span><span class="mi">55</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_003.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_003.png" alt="plot nustar spectral fitting" class = "sphx-glr-single-img"/><p>The corner plot of the walkers.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">corner_plot</span> <span class="o">=</span> <span class="n">fitter</span><span class="o">.</span><span class="n">corner_mcmc</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_004.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_004.png" alt="T1_spectrum1 = 3.2e+00$^{+4.4e-02}_{-5.2e-02}$, EM1_spectrum1 = 1.1e+00$^{+1.6e-01}_{-1.2e-01}$, logProb = -6.7e+01$^{+6.4e-01}_{-1.3e+00}$" class = "sphx-glr-single-img"/><p>And, of course, the final fitted result.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="p">[</span><span class="mf">1e-1</span><span class="p">,</span> <span class="n">y_max_lim</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_fitting_005.png" srcset="../_images/sphx_glr_plot_nustar_spectral_fitting_005.png" alt="Spectrum 1" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 4.089 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-plot-nustar-spectral-fitting-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/2ce594d63f02c88217d673215014ac91/plot_nustar_spectral_fitting.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_nustar_spectral_fitting.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/1ecfcfdb1cc40cbdce729089972f5f0e/plot_nustar_spectral_fitting.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_nustar_spectral_fitting.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/b01714a06273645b7ab5745ff97f8422/plot_nustar_spectral_fitting.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_nustar_spectral_fitting.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="plot_multi_maps.html" class="btn btn-neutral float-left" title="Plotting NuSTAR and AIA Images" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plot_nustar_images.html" class="btn btn-neutral float-right" title="Plotting NuSTAR Images" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Kris Cooper as part of the Jessie Duncan HSR Collaboration.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

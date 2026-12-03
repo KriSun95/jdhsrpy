@@ -1,0 +1,1200 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NuSTAR Model Comparison: Nested Sampling &mdash; jdhsrpy 1.0.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+      <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+      <link rel="stylesheet" type="text/css" href="/home/runner/work/jdhsrpy/jdhsrpy/docs/styles/svg_width_style.css?v=4fc4a161" />
+
+  
+    <link rel="shortcut icon" href="../_static/nustarbranding_1280_lq_model.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Obtaining NuSTAR Chip-gap Values" href="plot_nustar_chip_gap_values.html" />
+    <link rel="prev" title="Filter By Any Shape" href="plot_nustar_filter_any_region.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            jdhsrpy
+              <img src="../_static/nustarbranding_1280_lq.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../setting_up_nustar_data.html">Downloading and Processing NuSTAR Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_processing.html">Additional Data Processing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../other_software.html">Additional NuSTAR Software and References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">NuSTAR Publications</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">JDHSRPY Example Gallery</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar.html">Using <code class="docutils literal notranslate"><span class="pre">NuSTAREvt</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_download_sdo_data.html">Downloading SDO Data and Creating Fe18 Proxy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_multi_maps.html">Plotting NuSTAR and AIA Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_fitting.html">NuSTAR Spectral Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_images.html">Plotting NuSTAR Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_time_profiles.html">Plotting NuSTAR Time Profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_create_a_reg_file.html">Region files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_full_pipeline.html">Full Analysis Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filters.html">Using Event Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_oa_and_source.html">NuSTAR Optical Axis, Source Location, and Deconvolution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_spectral_fitting_simultaneous_models.html">NuSTAR Spectral Fitting: Multiple Spectra &amp; Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_filter_any_region.html">Filter By Any Shape</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">NuSTAR Model Comparison: Nested Sampling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#double-thermal-fit">Double thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#pre-flare-and-fpm-scalar">Pre-flare and FPM scalar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-fitting-range">Choosing the fitting range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choosing-the-model">Choosing the model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-up-the-parameters">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set-up-and-run-the-nested-sampling">Set-up and run the nested sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#corner-plot">Corner plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#spectral-plot">Spectral plot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#triple-thermal-fit">Triple thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">Set-up and run the nested sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">Corner plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">Spectral plot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#double-thermal-and-non-thermal-fit">Double thermal and non-thermal fit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id7">Setting up the parameters</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">Set-up and run the nested sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">Corner plot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id12">Spectral plot</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#results">Results</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#evidences">Evidences</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bayes-factors">Bayes factors</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="plot_nustar_chip_gap_values.html">Obtaining NuSTAR Chip-gap Values</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules.html">jdhsrpy</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">jdhsrpy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">JDHSRPY Example Gallery</a></li>
+      <li class="breadcrumb-item active">NuSTAR Model Comparison: Nested Sampling</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/auto_examples/plot_nustar_spectral_nested_sampling.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-auto-examples-plot-nustar-spectral-nested-sampling-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="nustar-model-comparison-nested-sampling">
+<span id="sphx-glr-auto-examples-plot-nustar-spectral-nested-sampling-py"></span><h1>NuSTAR Model Comparison: Nested Sampling<a class="headerlink" href="#nustar-model-comparison-nested-sampling" title="Link to this heading"></a></h1>
+<p>This example shows using nested sampling with X-ray spectra.</p>
+<p>Different model combinations will be tested on the spectra:</p>
+<ul class="simple">
+<li><p>Double-thermal</p></li>
+<li><p>Triple-thermal</p></li>
+<li><p>Double-thermal and non-thermal</p></li>
+</ul>
+<p>This follows on from the simultaneous fitting example.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The number representing the stopping criteria that estimates the
+hyper volume not explored in detail yet is made a lot higher from
+1e-1 (estimated 90% explored) to 9e-1 (10% explored) so less time is
+consumed to run this example. See variable <code class="docutils literal notranslate"><span class="pre">dlogz</span></code>.</p>
+<p>Moreover, the number of live-points is also reduced from something
+useful (~1,000) to something that cuts a lot sown in computation
+time (10). See vairable <code class="docutils literal notranslate"><span class="pre">nlive</span></code>.</p>
+<p>If you want to run this example, I would change these values that
+are defined later in the example.</p>
+</div>
+<p>For more information on the nested sampling process, see
+<a class="reference external" href="https://academic.oup.com/mnras/article/529/1/702/7602410">Cooper et al. 2024</a>
+and Chapter 7 of <cite>this thesis &lt;https://theses.gla.ac.uk/83305/&gt;</cite>.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">ntpath</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">urllib</span><span class="nn">.</span><span class="nn">request</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">time</span><span class="w">
+</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">astropy</span><span class="nn">.</span><span class="nn">units</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">u</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">corner</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">nestle</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrMethodFormatter</span><span class="w">
+</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">jdhsrpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">TEST_DATA_LOCATION</span><span class="p">,</span> <span class="n">spectral_fitting</span><span class="w">
+</span></pre></div></div>
+<p>Download the spectral files.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">file_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getcwd</span><span class="p">(</span><span class="p">)</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">nu80414202001-impulsive</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">nu_files</span> <span class="o">=</span> <span class="p">[</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.pha</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.arf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001A06_chu23_S_cl_grade0_sr.rmf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.pha</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.arf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">TEST_DATA_LOCATION</span><span class="si">}</span><span class="s2">/test_nustar_data/nu80414202001-impulsive/nu80414202001B06_chu23_S_cl_grade0_sr.rmf</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="p">]</span><span class="w">
+</span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">file_directory</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
+</span><span class="n">filename_phas</span> <span class="o">=</span> <span class="p">[</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">nu_file</span> <span class="ow">in</span> <span class="n">nu_files</span><span class="p">:</span><span class="w">
+</span>    <span class="n">filename</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">file_directory</span><span class="p">,</span> <span class="n">ntpath</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">nu_file</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">nu_file</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">.pha</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">filename_phas</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<p>This example assumes the user has already obtained the PHA, ARF, and
+RMF files from the NuSTAR data analysis software. See the
+<a class="reference external" href="https://krisun95.github.io/jdhsrpy/setting_up_nustar_data.html">documentation</a>
+for more details.</p>
+<p>At any point below, a user can swap to only using <a class="reference external" href="https://sunkit-spex.readthedocs.io/en/latest/">Sunkit-spex</a>
+if the helper functions are too cryptic or annoying.</p>
+<p>Let’s make sure the same random processing occur each time this is run
+so we’ll set the random seed for Numpy</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">seed</span> <span class="o">=</span> <span class="mi">42</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<section id="double-thermal-fit">
+<h2>Double thermal fit<a class="headerlink" href="#double-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with a single thermal model.</p>
+<p>We start by loading in the spectral files using <code class="docutils literal notranslate"><span class="pre">sunkit-spex</span></code> and
+the helper functions in <code class="docutils literal notranslate"><span class="pre">jdhsrpy</span></code>.</p>
+<p>This example only shows using one NuSTAR observation and only from
+FPMA. To include more, it’s just as simple as passing more files in the
+following (e.g. <code class="docutils literal notranslate"><span class="pre">spectral_fitting.get_fitter_object(file1,</span> <span class="pre">file2,</span> <span class="pre">...)</span></code>).</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<section id="pre-flare-and-fpm-scalar">
+<h3>Pre-flare and FPM scalar<a class="headerlink" href="#pre-flare-and-fpm-scalar" title="Link to this heading"></a></h3>
+<p>To represent any non-flare emission, a pre-flare spectrum was fitted.</p>
+<p>We obtain the following values for the thermal model representation of
+the pre-flare spectra.</p>
+<p>Let’s also fix the FPM scalar between FPMA and B from previous
+results.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">pre_t</span> <span class="o">=</span> <span class="mf">4.589272</span> <span class="o">&lt;&lt;</span> <span class="n">u</span><span class="o">.</span><span class="n">MK</span><span class="w">
+</span><span class="n">pre_em</span> <span class="o">=</span> <span class="mf">3.86261e45</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">cm</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="n">cb_const</span> <span class="o">=</span> <span class="mf">0.787383</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-fitting-range">
+<h3>Choosing the fitting range<a class="headerlink" href="#choosing-the-fitting-range" title="Link to this heading"></a></h3>
+<p>Choose a fitting range in keV.</p>
+<p>The fitting range can be changed at any point. E.g., parameters can be
+freed or frozen, the fitting range can be changed, then the fit can be
+run again starting off from where it left off from the previous fit.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">energy_fit_range</span> <span class="o">=</span> <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span><span class="mf">10.1</span><span class="p">]</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="choosing-the-model">
+<h3>Choosing the model<a class="headerlink" href="#choosing-the-model" title="Link to this heading"></a></h3>
+<p>There are a lot of models to choose from but let’s try a single
+thermal model.</p>
+<p>These helper functions are useful as it will check if there are
+multiple spectra being fitted and then will include a constant factor
+automatically in the model if that’s the case.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_double_thermal_model" title="jdhsrpy.spectral_fitting.set_double_thermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_double_thermal_model</span></a><span class="p">(</span><span class="n">fitter_2t</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                          Status  Value       Bounds       Error
+T1_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum1                 free    1.0  (0.0, None)  (0.0, 0.0)
+T1_spectrum2    tie_T1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum2  tie_EM1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum2    tie_T2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum2  tie_EM2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum2      tie_C_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+</pre></div>
+</div>
+</section>
+<section id="setting-up-the-parameters">
+<h3>Setting up the parameters<a class="headerlink" href="#setting-up-the-parameters" title="Link to this heading"></a></h3>
+<p>For the fitting to start off, we need to provide initial guesses and
+provide bounds for the fitting parameters.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">cb_const</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="set-up-and-run-the-nested-sampling">
+<h3>Set-up and run the nested sampling<a class="headerlink" href="#set-up-and-run-the-nested-sampling" title="Link to this heading"></a></h3>
+<p>For nested sampling, we need to make sure of a couple of things.</p>
+<p>First, we need to make sure we use a _likelihood_ and not just some
+statistic. Let’s go for a Poissonian likelihood.</p>
+<p>We also need to determine the stopping criterion which is to estimate
+the posterior volume to be explored. Obviously we would like to
+explore it all but we have to settle for most of it since the total
+volume cannot be known a priori. Let’s go for 90% exploration.</p>
+<p>Finally, we need to provide the number of live-points used to explore
+the space. These are nodes within the posterior used to map out its
+shape. These are similar to walkers in an MCMC and will be spread over
+the whole posterior space to map it. Let’s choose 1,000.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t</span><span class="o">.</span><span class="n">loglikelihood</span>  <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">poisson</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">dlogz</span> <span class="o">=</span> <span class="mf">9e-1</span> <span class="c1"># 5e-1#1e-1 # 90% of volume to be estimated</span><span class="w">
+</span><span class="n">nlive</span> <span class="o">=</span> <span class="mi">10</span> <span class="c1"># 100#1_000 # number of live points (think walkers from an MCMC)</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Starting to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for double thermal model representation.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">run_nested</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">nestle</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nlive</span><span class="o">=</span><span class="n">nlive</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">multi</span><span class="s1">'</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="n">dlogz</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">nestle</span><span class="o">.</span><span class="n">print_progress</span><span class="p">)</span><span class="w">
+</span><span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">timenestle</span> <span class="o">=</span> <span class="p">(</span><span class="n">t1</span><span class="o">-</span><span class="n">t0</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Time taken to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for double thermal model is </span><span class="si">{}</span><span class="s2"> seconds.</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timenestle</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Starting to run 'Nestle' for double thermal model representation.
+
+it=     1 logz=-35148.230097
+it=     2 logz=-5624.286775
+it=     3 logz=-5481.681647
+it=     4 logz=-5467.123497
+it=     5 logz=-5379.919878
+it=     6 logz=-5018.723688
+it=     7 logz=-4940.837893
+it=     8 logz=-4789.515457
+it=     9 logz=-3419.513904
+it=    10 logz=-3194.353714
+it=    11 logz=-2850.672785
+it=    12 logz=-2629.407391
+it=    13 logz=-2584.900692
+it=    14 logz=-2430.296667
+it=    15 logz=-1804.186534
+it=    16 logz=-1745.369692
+it=    17 logz=-1585.743451
+it=    18 logz=-1442.013822
+it=    19 logz=-1181.450035
+it=    20 logz=-1174.927570
+it=    21 logz=-1014.166374
+it=    22 logz=-1008.839663
+it=    23 logz=-895.422447
+it=    24 logz=-880.387519
+it=    25 logz=-873.817796
+it=    26 logz=-808.267008
+it=    27 logz=-803.833207
+it=    28 logz=-802.201330
+it=    29 logz=-758.868559
+it=    30 logz=-754.533963
+it=    31 logz=-731.888717
+it=    32 logz=-721.215509
+it=    33 logz=-704.741521
+it=    34 logz=-685.421488
+it=    35 logz=-657.361878
+it=    36 logz=-647.748124
+it=    37 logz=-645.653756
+it=    38 logz=-644.298161
+it=    39 logz=-641.281046
+it=    40 logz=-638.919892
+it=    41 logz=-622.465712
+it=    42 logz=-621.605898
+it=    43 logz=-615.993411
+it=    44 logz=-615.195274
+it=    45 logz=-614.449360
+it=    46 logz=-610.730741
+it=    47 logz=-607.456036
+it=    48 logz=-605.266734
+it=    49 logz=-604.054130
+it=    50 logz=-602.891396
+it=    51 logz=-602.320965
+it=    52 logz=-600.349986
+it=    53 logz=-599.299173
+it=    54 logz=-598.451346
+it=    55 logz=-595.768381
+it=    56 logz=-595.129118
+it=    57 logz=-594.749520
+it=    58 logz=-594.388799
+it=    59 logz=-593.819386
+it=    60 logz=-592.733873
+it=    61 logz=-591.932249
+it=    62 logz=-591.428325
+it=    63 logz=-591.094769
+it=    64 logz=-590.690883
+it=    65 logz=-590.393082
+it=    66 logz=-590.044893
+it=    67 logz=-589.729115
+it=    68 logz=-589.498354
+it=    69 logz=-589.217108
+it=    70 logz=-588.990328
+it=    71 logz=-588.791966
+it=    72 logz=-588.608895
+it=    73 logz=-588.445455
+it=    74 logz=-588.293165
+it=    75 logz=-588.134165
+it=    76 logz=-588.006216
+it=    77 logz=-587.880139
+it=    78 logz=-587.772418
+it=    79 logz=-587.679234
+Time taken to run 'Nestle' for double thermal model is 2.7790205478668213 seconds.
+</pre></div>
+</div>
+<section id="retreive-important-metrics">
+<h4>Retreive important metrics<a class="headerlink" href="#retreive-important-metrics" title="Link to this heading"></a></h4>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">logZnestle_2t</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">logz</span> <span class="c1"># value of logZ</span><span class="w">
+</span><span class="n">infogainnestle_2t</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">h</span> <span class="c1"># value of the information gain in nats</span><span class="w">
+</span><span class="n">logZerrnestle_2t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">infogainnestle_2t</span><span class="o">/</span><span class="n">nlive</span><span class="p">)</span> <span class="c1"># estimate of the statistcal uncertainty on logZ</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log(Z) = </span><span class="si">{}</span><span class="s2"> ± </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">logZnestle_2t</span><span class="p">,</span> <span class="n">logZerrnestle_2t</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>log(Z) = -586.9174092332801 ± 0.8183923173890411
+niter: 80
+ncall: 161
+nsamples: 90
+logz: -586.917 +/-  0.818
+h:  6.698
+</pre></div>
+</div>
+</section>
+<section id="convert-results-to-mcmc-like-for-the-fitter">
+<h4>Convert results to MCMC-like for the fitter<a class="headerlink" href="#convert-results-to-mcmc-like-for-the-fitter" title="Link to this heading"></a></h4>
+<p>Since the fitter object was moved to legacy in Sunkit-spex, the nested
+sampling result needs to be handled manually in some parts.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="k">def</span><span class="w"> </span><span class="nf">samples_and_values</span><span class="p">(</span><span class="n">fitter_obj</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;
+    Obtain samples from the nested output and median values with errors.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="c1"># re-scale weights to have a maximum of one</span><span class="w">
+</span>    <span class="n">nweights</span> <span class="o">=</span> <span class="n">fitter_obj</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">weights</span><span class="o">/</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_obj</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">weights</span><span class="p">)</span><span class="w">
+</span>    <span class="c1"># get the probability of keeping a sample from the weights</span><span class="w">
+</span>    <span class="n">keepidx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nweights</span><span class="p">)</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">nweights</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span>    <span class="c1"># trick the fitter_obj object so it doesn't think fitting has happened</span><span class="w">
+</span>    <span class="n">fitter_obj</span><span class="o">.</span><span class="n">_latest_fit_run</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">None</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="c1"># extract the nested sampling samples</span><span class="w">
+</span>    <span class="n">samples</span> <span class="o">=</span> <span class="n">fitter_obj</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">samples</span><span class="p">[</span><span class="n">keepidx</span><span class="p">,</span><span class="p">:</span><span class="p">]</span><span class="w">
+</span>    <span class="c1"># define the median (50%) and 1-sigma (68.27%)</span><span class="w">
+</span>    <span class="n">_cr</span> <span class="o">=</span> <span class="mf">0.6827</span> <span class="c1"># sigma</span><span class="w">
+</span>    <span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span><span class="w">
+</span>    <span class="c1"># update meidan value for the spectra from the samples as well as 1-signma equivalent errors</span><span class="w">
+</span>    <span class="n">qs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="p">[</span><span class="n">mid</span><span class="o">-</span><span class="n">_cr</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="n">mid</span><span class="p">,</span><span class="n">mid</span><span class="o">+</span><span class="n">_cr</span><span class="o">/</span><span class="mi">2</span><span class="p">]</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span>    <span class="n">v_and_e</span> <span class="o">=</span> <span class="p">[</span><span class="p">[</span><span class="n">qs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="n">qs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">qs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="p">,</span> <span class="n">qs</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">qs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">i</span><span class="p">]</span><span class="p">)</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">fitter_obj</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">samples</span><span class="p">,</span> <span class="n">v_and_e</span><span class="w">
+</span><span class="w">
+</span><span class="n">samples</span><span class="p">,</span> <span class="n">value_and_error</span> <span class="o">=</span> <span class="n">samples_and_values</span><span class="p">(</span><span class="n">fitter_2t</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># update the parameter table with the nested sampling results</span><span class="w">
+</span><span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">stat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Error</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># no fit took place so need to update the spectrum 2 pre-flare component manually</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_2t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+</section>
+<section id="corner-plot">
+<h3>Corner plot<a class="headerlink" href="#corner-plot" title="Link to this heading"></a></h3>
+<p>The result can now plotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># define a function to plot the samples</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">plotposts</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fixa</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;
+    Function to plot posteriors using corner.py and scipy's gaussian KDE function.
+    &quot;&quot;&quot;</span><span class="w">
+</span>    <span class="n">_cr</span> <span class="o">=</span> <span class="mf">0.6827</span><span class="w">
+</span>    <span class="n">mid</span> <span class="o">=</span> <span class="mf">0.5</span><span class="w">
+</span>    <span class="n">fig</span> <span class="o">=</span> <span class="n">corner</span><span class="o">.</span><span class="n">corner</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">quantiles</span><span class="o">=</span><span class="p">(</span><span class="n">mid</span><span class="o">-</span><span class="n">_cr</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">mid</span><span class="o">+</span><span class="n">_cr</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">hist_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'</span><span class="s1">density</span><span class="s1">'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span><span class="p">,</span> <span class="o">*</span><span class="o">*</span><span class="n">kwargs</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">fixa</span><span class="p">:</span><span class="w">
+</span>        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">fig</span><span class="o">.</span><span class="n">axes</span><span class="p">:</span><span class="c1">#.gca():</span><span class="w">
+</span>            <span class="n">a</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">StrMethodFormatter</span><span class="p">(</span><span class="s1">'</span><span class="si">{x:,.1f}</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span>            <span class="n">a</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">StrMethodFormatter</span><span class="p">(</span><span class="s1">'</span><span class="si">{x:,.1f}</span><span class="s1">'</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span>    <span class="k">return</span> <span class="n">fig</span><span class="w">
+</span><span class="w">
+</span><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2 [MK]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM2 [1e46 cm^-3]</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">plotposts</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fixa</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_001.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_001.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/></section>
+<section id="spectral-plot">
+<h3>Spectral plot<a class="headerlink" href="#spectral-plot" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">xlims</span><span class="p">,</span> <span class="n">ylims</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.6</span><span class="p">,</span><span class="mi">12</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="mf">1e-1</span><span class="p">,</span><span class="mf">7e3</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_002.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_002.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+</section>
+<section id="triple-thermal-fit">
+<h2>Triple thermal fit<a class="headerlink" href="#triple-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with two thermal models.</p>
+<p>We’ll be using a lot of the same code as above so let’s go through
+this quicker.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># set up fitter</span><span class="w">
+</span><span class="n">fitter_3t</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span><span class="c1"># set model</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_triple_thermal_model" title="jdhsrpy.spectral_fitting.set_triple_thermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_triple_thermal_model</span></a><span class="p">(</span><span class="n">fitter_3t</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                          Status  Value       Bounds       Error
+T1_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+T3_spectrum1                free    1.0  (0.0, None)  (0.0, 0.0)
+EM3_spectrum1               free    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum1                 free    1.0  (0.0, None)  (0.0, 0.0)
+T1_spectrum2    tie_T1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM1_spectrum2  tie_EM1_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T2_spectrum2    tie_T2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM2_spectrum2  tie_EM2_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+T3_spectrum2    tie_T3_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+EM3_spectrum2  tie_EM3_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+C_spectrum2      tie_C_spectrum1    1.0  (0.0, None)  (0.0, 0.0)
+</pre></div>
+</div>
+<section id="id1">
+<h3>Setting up the parameters<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">8.1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">60</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">977</span><span class="p">)</span><span class="p">}</span> <span class="c1"># highest T is 977 MK</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM3_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">1e-5</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-8</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">cb_const</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="id2">
+<h3>Set-up and run the nested sampling<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_3t</span><span class="o">.</span><span class="n">loglikelihood</span>  <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">poisson</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Starting to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for triple thermal model representation.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">run_nested</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">nestle</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nlive</span><span class="o">=</span><span class="n">nlive</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">multi</span><span class="s1">'</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="n">dlogz</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">nestle</span><span class="o">.</span><span class="n">print_progress</span><span class="p">)</span><span class="w">
+</span><span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">timenestle</span> <span class="o">=</span> <span class="p">(</span><span class="n">t1</span><span class="o">-</span><span class="n">t0</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Time taken to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for triple thermal model is </span><span class="si">{}</span><span class="s2"> seconds.</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timenestle</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Starting to run 'Nestle' for triple thermal model representation.
+
+it=     1 logz=-142520.319323
+it=     2 logz=-131310.835592
+it=     3 logz=-117776.753664
+it=     4 logz=-95459.256666
+it=     5 logz=-84786.841361
+it=     6 logz=-83644.533131
+it=     7 logz=-82578.979767
+it=     8 logz=-80422.343800
+it=     9 logz=-58380.070478
+it=    10 logz=-52556.281478
+it=    11 logz=-52100.936452
+it=    12 logz=-40318.883143
+it=    13 logz=-37958.695539
+it=    14 logz=-31701.479918
+it=    15 logz=-31515.021382
+it=    16 logz=-28041.081946
+it=    17 logz=-22231.393486
+it=    18 logz=-19555.146259
+it=    19 logz=-19270.478197
+it=    20 logz=-17625.243907
+it=    21 logz=-16286.731374
+it=    22 logz=-16190.323522
+it=    23 logz=-14260.866469
+it=    24 logz=-11746.953895
+it=    25 logz=-11488.207561
+it=    26 logz=-10222.406832
+it=    27 logz=-10079.703268
+it=    28 logz=-9552.469239
+it=    29 logz=-9332.016581
+it=    30 logz=-8716.350794
+it=    31 logz=-8524.601374
+it=    32 logz=-6283.109771
+it=    33 logz=-6263.763713
+it=    34 logz=-5519.672316
+it=    35 logz=-5426.316611
+it=    36 logz=-5320.376413
+it=    37 logz=-5082.684305
+it=    38 logz=-4845.534090
+it=    39 logz=-4255.161929
+it=    40 logz=-3843.341823
+it=    41 logz=-3470.190446
+it=    42 logz=-3409.120336
+it=    43 logz=-3232.129454
+it=    44 logz=-2881.342470
+it=    45 logz=-2867.265010
+it=    46 logz=-2757.373155
+it=    47 logz=-2697.686457
+it=    48 logz=-2517.617274
+it=    49 logz=-2223.691552
+it=    50 logz=-2200.525528
+it=    51 logz=-1758.308364
+it=    52 logz=-1582.410391
+it=    53 logz=-1537.854666
+it=    54 logz=-1468.027493
+it=    55 logz=-1454.567429
+it=    56 logz=-1372.852327
+it=    57 logz=-1339.114984
+it=    58 logz=-1249.704989
+it=    59 logz=-1113.921054
+it=    60 logz=-1043.538844
+it=    61 logz=-1019.877571
+it=    62 logz=-965.700609
+it=    63 logz=-953.193466
+it=    64 logz=-905.290364
+it=    65 logz=-884.284947
+it=    66 logz=-770.101033
+it=    67 logz=-756.330114
+it=    68 logz=-754.446724
+it=    69 logz=-747.026075
+it=    70 logz=-745.263744
+it=    71 logz=-728.879776
+it=    72 logz=-704.873039
+it=    73 logz=-701.262906
+it=    74 logz=-690.069606
+it=    75 logz=-687.258499
+it=    76 logz=-676.887707
+it=    77 logz=-675.059098
+it=    78 logz=-674.343918
+it=    79 logz=-663.435518
+it=    80 logz=-656.716905
+it=    81 logz=-655.581750
+it=    82 logz=-653.224656
+it=    83 logz=-643.855214
+it=    84 logz=-642.349847
+it=    85 logz=-640.335766
+it=    86 logz=-632.876776
+it=    87 logz=-629.335761
+it=    88 logz=-627.851562
+it=    89 logz=-623.099032
+it=    90 logz=-618.621006
+it=    91 logz=-616.085854
+it=    92 logz=-615.449300
+it=    93 logz=-614.824706
+it=    94 logz=-613.907628
+it=    95 logz=-611.638171
+it=    96 logz=-610.662541
+it=    97 logz=-610.138029
+it=    98 logz=-609.619808
+it=    99 logz=-608.826534
+it=   100 logz=-607.698628
+it=   101 logz=-607.038761
+it=   102 logz=-606.570500
+it=   103 logz=-606.241066
+it=   104 logz=-605.793414
+it=   105 logz=-605.364348
+it=   106 logz=-604.209581
+it=   107 logz=-602.839332
+it=   108 logz=-602.315717
+it=   109 logz=-601.807686
+it=   110 logz=-601.438794
+it=   111 logz=-601.062263
+it=   112 logz=-600.055105
+it=   113 logz=-598.989227
+it=   114 logz=-598.012310
+it=   115 logz=-597.181156
+it=   116 logz=-595.165381
+it=   117 logz=-594.220831
+it=   118 logz=-593.671829
+it=   119 logz=-593.229377
+it=   120 logz=-592.946899
+it=   121 logz=-592.729705
+it=   122 logz=-592.555096
+it=   123 logz=-592.406421
+it=   124 logz=-592.268476
+it=   125 logz=-592.127933
+it=   126 logz=-591.996583
+it=   127 logz=-591.804589
+it=   128 logz=-591.550400
+it=   129 logz=-591.361719
+it=   130 logz=-591.207084
+it=   131 logz=-591.030402
+it=   132 logz=-590.739735
+it=   133 logz=-590.453358
+it=   134 logz=-590.235713
+it=   135 logz=-590.050023
+it=   136 logz=-589.891088
+it=   137 logz=-589.740901
+it=   138 logz=-589.618457
+it=   139 logz=-589.518416
+it=   140 logz=-589.412559
+it=   141 logz=-589.311479
+it=   142 logz=-589.190614
+it=   143 logz=-589.065972
+it=   144 logz=-588.918431
+it=   145 logz=-588.788391
+it=   146 logz=-588.649104
+it=   147 logz=-588.537637
+it=   148 logz=-588.433403
+it=   149 logz=-588.344921
+it=   150 logz=-588.260164
+it=   151 logz=-588.173777
+it=   152 logz=-588.097840
+Time taken to run 'Nestle' for triple thermal model is 13.550460577011108 seconds.
+</pre></div>
+</div>
+<section id="id3">
+<h4>Retreive important metrics<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">logZnestle_3t</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">logz</span> <span class="c1"># value of logZ</span><span class="w">
+</span><span class="n">infogainnestle_3t</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">h</span> <span class="c1"># value of the information gain in nats</span><span class="w">
+</span><span class="n">logZerrnestle_3t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">infogainnestle_3t</span><span class="o">/</span><span class="n">nlive</span><span class="p">)</span> <span class="c1"># estimate of the statistcal uncertainty on logZ</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log(Z) = </span><span class="si">{}</span><span class="s2"> ± </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">logZnestle_3t</span><span class="p">,</span> <span class="n">logZerrnestle_3t</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>log(Z) = -587.3572540546585 ± 1.171059658777054
+niter: 153
+ncall: 438
+nsamples: 163
+logz: -587.357 +/-  1.171
+h: 13.714
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h4>Convert results to MCMC-like for the fitter<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>Since the fitter object was moved to legacy in Sunkit-spex, the nested
+sampling result needs to be handled manually in some parts.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">samples</span><span class="p">,</span> <span class="n">value_and_error</span> <span class="o">=</span> <span class="n">samples_and_values</span><span class="p">(</span><span class="n">fitter_3t</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># update the parameter table with the nested sampling results</span><span class="w">
+</span><span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">stat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Error</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T3_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM3_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T3_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM3_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># no fit took place so need to update the spectrum 2 pre-flare component manually</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+</section>
+<section id="id5">
+<h3>Corner plot<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>The result can now plotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2 [MK]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM2 [1e46 cm^-3]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">T3 [MK]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM3 [1e46 cm^-3]</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">plotposts</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fixa</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_003.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_003.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/></section>
+<section id="id6">
+<h3>Spectral plot<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_3t</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_3t</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_004.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_004.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+</section>
+<section id="double-thermal-and-non-thermal-fit">
+<h2>Double thermal and non-thermal fit<a class="headerlink" href="#double-thermal-and-non-thermal-fit" title="Link to this heading"></a></h2>
+<p>This fit will include a pre-flare component and then try to represent
+the flare with one thermal and one non-thermal model.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># set up fitter</span><span class="w">
+</span><span class="n">fitter_2t1nt</span> <span class="o">=</span> <a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.get_fitter_object" title="jdhsrpy.spectral_fitting.get_fitter_object"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">get_fitter_object</span></a><span class="p">(</span><span class="o">*</span><span class="n">filename_phas</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">energy_fitting_range</span> <span class="o">=</span> <span class="n">energy_fit_range</span><span class="w">
+</span><span class="c1"># set model</span><span class="w">
+</span><a class="sphx-glr-backref-module-jdhsrpy-spectral_fitting sphx-glr-backref-type-py-function reference internal" href="../jdhsrpy.html#jdhsrpy.spectral_fitting.set_double_thermal_single_nonthermal_model" title="jdhsrpy.spectral_fitting.set_double_thermal_single_nonthermal_model"><span class="n">spectral_fitting</span><span class="o">.</span><span class="n">set_double_thermal_single_nonthermal_model</span></a><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>                                            Status  ...       Error
+T1_spectrum1                                  free  ...  (0.0, 0.0)
+EM1_spectrum1                                 free  ...  (0.0, 0.0)
+T2_spectrum1                                  free  ...  (0.0, 0.0)
+EM2_spectrum1                                 free  ...  (0.0, 0.0)
+total_eflux1_spectrum1                        free  ...  (0.0, 0.0)
+index1_spectrum1                              free  ...  (0.0, 0.0)
+e_c1_spectrum1                                free  ...  (0.0, 0.0)
+C_spectrum1                                   free  ...  (0.0, 0.0)
+T1_spectrum2                      tie_T1_spectrum1  ...  (0.0, 0.0)
+EM1_spectrum2                    tie_EM1_spectrum1  ...  (0.0, 0.0)
+T2_spectrum2                      tie_T2_spectrum1  ...  (0.0, 0.0)
+EM2_spectrum2                    tie_EM2_spectrum1  ...  (0.0, 0.0)
+total_eflux1_spectrum2  tie_total_eflux1_spectrum1  ...  (0.0, 0.0)
+index1_spectrum2              tie_index1_spectrum1  ...  (0.0, 0.0)
+e_c1_spectrum2                  tie_e_c1_spectrum1  ...  (0.0, 0.0)
+C_spectrum2                        tie_C_spectrum1  ...  (0.0, 0.0)
+
+[16 rows x 4 columns]
+</pre></div>
+</div>
+<section id="id7">
+<h3>Setting up the parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">pre_em</span><span class="o">.</span><span class="n">value</span><span class="o">*</span><span class="mf">1e-46</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="n">pre_t</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">5.5e-2</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">3e-2</span><span class="p">,</span> <span class="mf">4e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">total_eflux1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">8e-3</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">1e-4</span><span class="p">,</span> <span class="mf">1e-1</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">index1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mi">9</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mf">2.1</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">e_c1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">free</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="mf">7.7</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Bounds</span><span class="s2">&quot;</span><span class="p">:</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">C_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Status</span><span class="s2">&quot;</span><span class="p">:</span><span class="s2">&quot;</span><span class="s2">freeze</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">cb_const</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+<section id="id8">
+<h3>Set-up and run the nested sampling<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">loglikelihood</span>  <span class="o">=</span> <span class="s2">&quot;</span><span class="s2">poisson</span><span class="s2">&quot;</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Starting to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for double thermal, single non-thermal model representation.</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">run_nested</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">nestle</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">nlive</span><span class="o">=</span><span class="n">nlive</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'</span><span class="s1">multi</span><span class="s1">'</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="n">dlogz</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="n">nestle</span><span class="o">.</span><span class="n">print_progress</span><span class="p">)</span><span class="w">
+</span><span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">timenestle</span> <span class="o">=</span> <span class="p">(</span><span class="n">t1</span><span class="o">-</span><span class="n">t0</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Time taken to run </span><span class="s2">'</span><span class="s2">Nestle</span><span class="s2">'</span><span class="s2"> for double thermal, single non-thermal model is </span><span class="si">{}</span><span class="s2"> seconds.</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">timenestle</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Starting to run 'Nestle' for double thermal, single non-thermal model representation.
+
+it=     1 logz=-387599.660833
+it=     2 logz=-32253.324781
+it=     3 logz=-18984.226190
+it=     4 logz=-18931.275570
+it=     5 logz=-14250.235757
+it=     6 logz=-13649.543662
+it=     7 logz=-11370.654883
+it=     8 logz=-9693.999912
+it=     9 logz=-7448.486668
+it=    10 logz=-5981.484858
+it=    11 logz=-5534.002969
+it=    12 logz=-4846.752949
+it=    13 logz=-4789.430745
+it=    14 logz=-4276.873198
+it=    15 logz=-2733.309859
+it=    16 logz=-2672.475581
+it=    17 logz=-2608.604663
+it=    18 logz=-2328.801439
+it=    19 logz=-2036.250502
+it=    20 logz=-1905.932315
+it=    21 logz=-1265.666621
+it=    22 logz=-1220.577296
+it=    23 logz=-1168.448150
+it=    24 logz=-1137.087937
+it=    25 logz=-1089.160218
+it=    26 logz=-1079.112732
+it=    27 logz=-1071.081407
+it=    28 logz=-996.476399
+it=    29 logz=-995.660779
+it=    30 logz=-942.998564
+it=    31 logz=-868.626854
+it=    32 logz=-837.576873
+it=    33 logz=-831.415768
+it=    34 logz=-826.854035
+it=    35 logz=-812.178455
+it=    36 logz=-804.519720
+it=    37 logz=-799.844299
+it=    38 logz=-788.327721
+it=    39 logz=-745.159343
+it=    40 logz=-729.692543
+it=    41 logz=-721.611216
+it=    42 logz=-717.483607
+it=    43 logz=-706.389476
+it=    44 logz=-694.029455
+it=    45 logz=-692.653882
+it=    46 logz=-678.563852
+it=    47 logz=-674.111793
+it=    48 logz=-662.016010
+it=    49 logz=-661.288646
+it=    50 logz=-658.775625
+it=    51 logz=-649.699860
+it=    52 logz=-648.937280
+it=    53 logz=-647.870985
+it=    54 logz=-647.126661
+it=    55 logz=-643.629455
+it=    56 logz=-642.507477
+it=    57 logz=-641.417590
+it=    58 logz=-637.478298
+it=    59 logz=-634.673706
+it=    60 logz=-632.744362
+it=    61 logz=-630.375468
+it=    62 logz=-626.857399
+it=    63 logz=-623.267176
+it=    64 logz=-617.244527
+it=    65 logz=-614.574692
+it=    66 logz=-613.718492
+it=    67 logz=-613.293634
+it=    68 logz=-611.850842
+it=    69 logz=-609.539650
+it=    70 logz=-606.357228
+it=    71 logz=-602.083717
+it=    72 logz=-601.356927
+it=    73 logz=-600.935552
+it=    74 logz=-599.970472
+it=    75 logz=-599.159836
+it=    76 logz=-598.496552
+it=    77 logz=-597.265563
+it=    78 logz=-594.758394
+it=    79 logz=-594.108376
+it=    80 logz=-592.162919
+it=    81 logz=-591.466963
+it=    82 logz=-590.719084
+it=    83 logz=-589.976059
+it=    84 logz=-589.523610
+it=    85 logz=-589.196642
+it=    86 logz=-588.959774
+it=    87 logz=-588.745300
+it=    88 logz=-588.297218
+it=    89 logz=-587.796493
+it=    90 logz=-587.404591
+it=    91 logz=-587.116103
+it=    92 logz=-586.858116
+it=    93 logz=-586.662366
+it=    94 logz=-585.995970
+it=    95 logz=-585.601258
+it=    96 logz=-585.294583
+it=    97 logz=-585.073151
+it=    98 logz=-584.892826
+it=    99 logz=-584.667123
+it=   100 logz=-584.495764
+it=   101 logz=-584.350424
+it=   102 logz=-584.182044
+it=   103 logz=-584.016731
+it=   104 logz=-583.873625
+it=   105 logz=-583.736103
+it=   106 logz=-583.615481
+it=   107 logz=-583.480071
+it=   108 logz=-583.360089
+it=   109 logz=-583.246863
+it=   110 logz=-583.126897
+it=   111 logz=-583.021700
+it=   112 logz=-582.921075
+it=   113 logz=-582.774689
+it=   114 logz=-582.586480
+it=   115 logz=-582.320533
+it=   116 logz=-582.126433
+it=   117 logz=-581.959207
+it=   118 logz=-581.820461
+it=   119 logz=-581.653801
+it=   120 logz=-581.425229
+it=   121 logz=-581.253896
+it=   122 logz=-581.110611
+it=   123 logz=-580.961660
+it=   124 logz=-580.842617
+it=   125 logz=-580.738560
+it=   126 logz=-580.645171
+it=   127 logz=-580.537114
+it=   128 logz=-580.427184
+it=   129 logz=-580.330050
+it=   130 logz=-580.244949
+it=   131 logz=-580.160302
+it=   132 logz=-580.084440
+it=   133 logz=-580.005855
+it=   134 logz=-579.926091
+it=   135 logz=-579.855447
+it=   136 logz=-579.795067
+it=   137 logz=-579.738098
+Time taken to run 'Nestle' for double thermal, single non-thermal model is 62.67791533470154 seconds.
+</pre></div>
+</div>
+<section id="id9">
+<h4>Retreive important metrics<a class="headerlink" href="#id9" title="Link to this heading"></a></h4>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">logZnestle_2t1nt</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">logz</span> <span class="c1"># value of logZ</span><span class="w">
+</span><span class="n">infogainnestle_2t1nt</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">h</span> <span class="c1"># value of the information gain in nats</span><span class="w">
+</span><span class="n">logZerrnestle_2t1nt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">infogainnestle_2t1nt</span><span class="o">/</span><span class="n">nlive</span><span class="p">)</span> <span class="c1"># estimate of the statistcal uncertainty on logZ</span><span class="w">
+</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">log(Z) = </span><span class="si">{}</span><span class="s2"> ± </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">logZnestle_2t1nt</span><span class="p">,</span> <span class="n">logZerrnestle_2t1nt</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">nestle</span><span class="o">.</span><span class="n">summary</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>log(Z) = -579.1133460255343 ± 1.0938272115274872
+niter: 138
+ncall: 1036
+nsamples: 148
+logz: -579.113 +/-  1.094
+h: 11.965
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h4>Convert results to MCMC-like for the fitter<a class="headerlink" href="#id10" title="Link to this heading"></a></h4>
+<p>Since the fitter object was moved to legacy in Sunkit-spex, the nested
+sampling result needs to be handled manually in some parts.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">samples</span><span class="p">,</span> <span class="n">value_and_error</span> <span class="o">=</span> <span class="n">samples_and_values</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># update the parameter table with the nested sampling results</span><span class="w">
+</span><span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">stat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Error</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">total_eflux1_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">index1_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">e_c1_spectrum1</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">T2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">EM2_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">total_eflux1_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">index1_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span>    <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">e_c1_spectrum2</span><span class="s2">&quot;</span><span class="p">,</span><span class="n">stat</span><span class="p">]</span> <span class="o">=</span> <span class="n">value_and_error</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="w">
+</span><span class="w">
+</span><span class="c1"># no fit took place so need to update the spectrum 2 pre-flare component manually</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">T1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">T1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">EM1_spectrum2</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">:</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Value</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM1_spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">}</span><span class="w">
+</span></pre></div></div>
+</section>
+</section>
+<section id="id11">
+<h3>Corner plot<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p>The result can now plotted.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;</span><span class="s2">T2 [MK]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">EM2 [1e46 cm^-3]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">F_e [e/s]</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Delta</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">E_c [keV]</span><span class="s2">&quot;</span><span class="p">]</span><span class="w">
+</span><span class="n">plotposts</span><span class="p">(</span><span class="n">samples</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">fixa</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_005.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_005.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/></section>
+<section id="id12">
+<h3>Spectral plot<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># plot the result</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">,</span> <span class="n">res_axes</span> <span class="o">=</span> <span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">y_max_lim</span> <span class="o">=</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">fitter_2t1nt</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">loaded_spec_data</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">spectrum1</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">count_rate</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlims</span><span class="p">)</span><span class="w">
+</span>    <span class="n">a</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylims</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_006.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_006.png" alt="Spectrum 1, Spectrum 2, Combined Spectra" class = "sphx-glr-single-img"/></section>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<p>I have generally called the three scenarios above in terms of how each
+represents the higher energy emission. Therefore, the double thermal
+is the “null” hypothesis/scenario, triply thermal is representing the
+higher energy emission with a thermal model, and the final with a
+non-thermal model.</p>
+<section id="evidences">
+<h3>Evidences<a class="headerlink" href="#evidences" title="Link to this heading"></a></h3>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">row_labels</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Null</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Non-thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">column_labels</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Model</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Propbability, ln(Z)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Information, H</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">model_names</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Thermal + Thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Thermal + Thermal + Thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Thermal + Thermal + Non-thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">lnzs</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="p">[</span><span class="n">logZnestle_2t</span><span class="p">,</span> <span class="n">logZnestle_3t</span><span class="p">,</span> <span class="n">logZnestle_2t1nt</span><span class="p">]</span><span class="p">,</span> <span class="p">[</span><span class="n">logZerrnestle_2t</span><span class="p">,</span> <span class="n">logZerrnestle_3t</span><span class="p">,</span> <span class="n">logZerrnestle_2t1nt</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">info</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="p">[</span><span class="n">infogainnestle_2t</span><span class="p">,</span> <span class="n">infogainnestle_3t</span><span class="p">,</span> <span class="n">infogainnestle_2t1nt</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">cell_text</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">model_names</span><span class="p">,</span> <span class="n">lnzs</span><span class="p">,</span> <span class="n">info</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">off</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="w">
+</span>    <span class="n">cellText</span><span class="o">=</span><span class="n">cell_text</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cellColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cellLoc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rowLabels</span><span class="o">=</span><span class="n">row_labels</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rowColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colLabels</span><span class="o">=</span><span class="n">column_labels</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colLoc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">bbox</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">fontsize</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_007.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_007.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/></section>
+<section id="bayes-factors">
+<h3>Bayes factors<a class="headerlink" href="#bayes-factors" title="Link to this heading"></a></h3>
+<p>This is the interesting part. We can compare the nested sampling
+results of the evidence to <a class="reference external" href="https://www.jstor.org/stable/2291091?seq=2">Kass &amp; Raftery 1995</a>.</p>
+<p>We want to look at the Bayes Factor as this tells us how much more
+likely one model’s representation is over another.</p>
+<p>Now, since the number of live-points and stopping criterion don’t make
+much sense here these values won’t be very useful but this does show
+the process of obtaining a result.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">kass_and_raftery_1995_lnbf</span> <span class="o">=</span> <span class="p">{</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">No preference</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Positive</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Strong</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Very strong</span><span class="s2">&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="k">def</span><span class="w"> </span><span class="nf">find_confidence</span><span class="p">(</span><span class="n">lnbf</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">if</span> <span class="n">lnbf</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">:</span><span class="w">
+</span>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Inverse </span><span class="si">{</span><span class="n">find_confidence</span><span class="p">(</span><span class="o">-</span><span class="n">lnbf</span><span class="p">,</span><span class="w"> </span><span class="n">table</span><span class="o">=</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="k">if</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&lt;</span><span class="n">lnbf</span><span class="p">)</span> <span class="ow">and</span> <span class="p">(</span><span class="n">lnbf</span><span class="o">&lt;</span><span class="o">=</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>            <span class="k">return</span> <span class="n">k</span><span class="w">
+</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">row_labels</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Thermal-to-Null</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Non-thermal-to-null</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Non-thermal-to-Thermal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">column_labels</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">ln(Bayes Factor)</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Bayes Factor</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="s2">&quot;</span><span class="s2">Confidence</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">bfs_calc</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">logZnestle_3t</span><span class="o">-</span><span class="n">logZnestle_2t</span><span class="p">,</span><span class="w">
+</span>    <span class="n">logZnestle_2t1nt</span><span class="o">-</span><span class="n">logZnestle_2t</span><span class="p">,</span><span class="w">
+</span>    <span class="n">logZnestle_2t1nt</span><span class="o">-</span><span class="n">logZnestle_3t</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">bfs_errcalc</span> <span class="o">=</span> <span class="p">(</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="p">(</span><span class="n">logZerrnestle_3t</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="o">+</span><span class="p">(</span><span class="n">logZerrnestle_2t</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="p">(</span><span class="n">logZerrnestle_2t1nt</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="o">+</span><span class="p">(</span><span class="n">logZerrnestle_2t</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="p">(</span><span class="n">logZerrnestle_2t1nt</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="o">+</span><span class="p">(</span><span class="n">logZerrnestle_3t</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="w">
+</span><span class="n">lnbfs</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">e</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="n">e</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">bfs_calc</span><span class="p">,</span> <span class="n">bfs_errcalc</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">bfs</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">e</span><span class="o">*</span><span class="o">*</span><span class="n">b</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">bfs_calc</span><span class="p">)</span><span class="w">
+</span><span class="n">confidence</span> <span class="o">=</span> <span class="p">[</span><span class="n">find_confidence</span><span class="p">(</span><span class="n">lnbf</span><span class="p">)</span> <span class="k">for</span> <span class="n">lnbf</span> <span class="ow">in</span> <span class="n">bfs_calc</span><span class="p">]</span><span class="w">
+</span><span class="n">cell_text</span> <span class="o">=</span> <span class="p">[</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">lnbfs</span><span class="p">,</span> <span class="n">bfs</span><span class="p">,</span> <span class="n">confidence</span><span class="p">)</span><span class="p">]</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">off</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="w">
+</span>    <span class="n">cellText</span><span class="o">=</span><span class="n">cell_text</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cellColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">cellLoc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rowLabels</span><span class="o">=</span><span class="n">row_labels</span><span class="p">,</span><span class="w">
+</span>    <span class="n">rowColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colLabels</span><span class="o">=</span><span class="n">column_labels</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colColours</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="w">
+</span>    <span class="n">colLoc</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">bbox</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">fontsize</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_008.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_008.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/><p>Another way to visualise this is to plot it.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bfs_calc</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">bfs_calc</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">o</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">red</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">(</span><span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ymax</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mf">1.1</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">bfs_calc</span><span class="p">)</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">ymax</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span><span class="o">*</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Positive</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">green</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span><span class="o">*</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Strong</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">green</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">axhspan</span><span class="p">(</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Very strong</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">ymax</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s1">'</span><span class="s1">green</span><span class="s1">'</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">No preference</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">No preference</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Positive</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Positive</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Strong</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Strong</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Very strong</span><span class="s2">&quot;</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.4</span><span class="p">,</span> <span class="n">kass_and_raftery_1995_lnbf</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Very strong</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">row_labels</span><span class="p">)</span><span class="p">)</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">row_labels</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">ln(Bayes Factor)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Comparison</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<img src="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_009.png" srcset="../_images/sphx_glr_plot_nustar_spectral_nested_sampling_009.png" alt="plot nustar spectral nested sampling" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (1 minutes 30.766 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-auto-examples-plot-nustar-spectral-nested-sampling-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/7db30b241215f95b0e579e461f92ec67/plot_nustar_spectral_nested_sampling.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_nustar_spectral_nested_sampling.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/9fabbe33e1957a433222dcb5926d15ab/plot_nustar_spectral_nested_sampling.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">plot_nustar_spectral_nested_sampling.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/1e87832f43451ce4f619f3e97c05b3af/plot_nustar_spectral_nested_sampling.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">plot_nustar_spectral_nested_sampling.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="plot_nustar_filter_any_region.html" class="btn btn-neutral float-left" title="Filter By Any Shape" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="plot_nustar_chip_gap_values.html" class="btn btn-neutral float-right" title="Obtaining NuSTAR Chip-gap Values" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Kris Cooper as part of the Jessie Duncan HSR Collaboration.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
