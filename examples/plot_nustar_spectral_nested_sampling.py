@@ -1,7 +1,7 @@
 """
-==================================================
-NuSTAR Spectral Fitting: Multiple Spectra & Models
-==================================================
+========================================
+NuSTAR Model Comparison: Nested Sampling
+========================================
 
 This example shows using nested sampling with X-ray spectra.
 
@@ -25,6 +25,10 @@ This follows on from the simultaneous fitting example.
 
     If you want to run this example, I would change these values that 
     are defined later in the example.
+
+For more information on the nested sampling process, see 
+`Cooper et al. 2024 <https://academic.oup.com/mnras/article/529/1/702/7602410>`__ 
+and Chapter 7 of `this thesis <https://theses.gla.ac.uk/83305/>`.
 """
 
 import ntpath
@@ -37,12 +41,9 @@ import corner
 import matplotlib.pyplot as plt
 import nestle
 import numpy as np
-from matplotlib import gridspec
 from matplotlib.ticker import StrMethodFormatter
 
 from jdhsrpy import TEST_DATA_LOCATION, spectral_fitting
-from jdhsrpy.nustar_spectrum import nustar_pha_spectrum
-from jdhsrpy.visualize import spectrum_plot
 
 # %%
 # Download the spectral files.
@@ -73,36 +74,6 @@ for nu_file in nu_files:
 #
 # At any point below, a user can swap to only using `Sunkit-spex <https://sunkit-spex.readthedocs.io/en/latest/>`__
 # if the helper functions are too cryptic or annoying.
-
-# %%
-# Inspecting the spectra
-# ----------------------
-#
-# It is possible to inspect the spectra before continuing with the
-# fitting.
-#
-# This allows a user to get an idea of things like fitting energy ranges
-# and which models to use.
-
-energy_bins_a, flux_a, flux_err_a = nustar_pha_spectrum(filename_phas[0])
-energy_bins_b, flux_b, flux_err_b = nustar_pha_spectrum(filename_phas[1])
-
-figsize = (15, 7)
-fig = plt.figure(figsize=figsize)
-gs = gridspec.GridSpec(1, 2)
-
-axes0 = fig.add_subplot(gs[0, 0])
-spectrum_plot(energy_bins_a, flux_a, flux_err_a, axes=axes0)
-plt.xlim([2, 10])
-plt.title("NuSTAR FPMA PHA Spectrum")
-
-axes1 = fig.add_subplot(gs[0, 1])
-spectrum_plot(energy_bins_b, flux_b, flux_err_b, axes=axes1)
-plt.xlim([2, 10])
-plt.title("NuSTAR FPMB PHA Spectrum")
-
-plt.tight_layout()
-plt.show()
 
 # %%
 # Let's make sure the same random processing occur each time this is run
@@ -298,6 +269,7 @@ plt.show()
 # *************
 
 # plot the result
+figsize = (15, 7)
 plt.figure(figsize=figsize)
 axes, res_axes = fitter_2t.plot()
 xlims, ylims = [1.6,12], [1e-1,7e3]
@@ -561,10 +533,95 @@ plt.table(
     colColours=None,
     colLoc="center",
     bbox=[0, 0, 1, 1],
-    fontsize=20,
+    fontsize=30,
 )
 plt.show()
 
 # %%
 # Bayes factors
 # *************
+#
+# This is the interesting part. We can compare the nested sampling 
+# results of the evidence to `Kass \& Raftery 1995 <https://www.jstor.org/stable/2291091?seq=2>`__.
+#
+# We want to look at the Bayes Factor as this tells us how much more 
+# likely one model's representation is over another.
+#
+# Now, since the number of live-points and stopping criterion don't make 
+# much sense here these values won't be very useful but this does show 
+# the process of obtaining a result.
+
+kass_and_raftery_1995_lnbf = {
+    "No preference": (0, 1),
+    "Positive": (1, 3),
+    "Strong": (3, 5),
+    "Very strong": (5, np.inf),
+    }
+
+def find_confidence(lnbf, table=kass_and_raftery_1995_lnbf):
+    if lnbf<0:
+        return f"Inverse {find_confidence(-lnbf, table=table)}"
+    for k, v in table.items():
+        if (v[0]<lnbf) and (lnbf<=v[1]):
+            return k
+
+plt.figure(figsize=figsize, layout="constrained")
+row_labels = (
+    "Thermal-to-Null",
+    "Non-thermal-to-null",
+    "Non-thermal-to-Thermal",
+    )
+column_labels = (
+    "ln(Bayes Factor)",
+    "Bayes Factor",
+    "Confidence",
+    )
+bfs_calc = (
+    logZnestle_3t-logZnestle_2t,
+    logZnestle_2t1nt-logZnestle_2t,
+    logZnestle_2t1nt-logZnestle_3t,
+    )
+bfs_errcalc = (
+    np.sqrt((logZerrnestle_3t)**2+(logZerrnestle_2t)**2),
+    np.sqrt((logZerrnestle_2t1nt)**2+(logZerrnestle_2t)**2),
+    np.sqrt((logZerrnestle_2t1nt)**2+(logZerrnestle_3t)**2),
+    )
+lnbfs = (f"{v:.2f} +/- {e:.2f}" for (v,e) in zip(bfs_calc, bfs_errcalc))
+bfs = (f"{np.e**b:.2f}" for b in bfs_calc)
+confidence = [find_confidence(lnbf) for lnbf in bfs_calc]
+cell_text = [(b, l, i) for (b, l, i) in zip(lnbfs, bfs, confidence)]
+plt.axis("off")
+plt.table(
+    cellText=cell_text,
+    cellColours=None,
+    cellLoc="center",
+    rowLabels=row_labels,
+    rowColours=None,
+    colLabels=column_labels,
+    colColours=None,
+    colLoc="center",
+    bbox=[0, 0, 1, 1],
+    fontsize=30,
+)
+plt.show()
+
+# %%
+# Another way to visualise this is to plot it.
+
+plt.figure(figsize=figsize)
+plt.plot(np.arange(len(bfs_calc)), bfs_calc, ls="", marker="o", ms=8, c="red")
+plt.xlim([-0.5, 2.5])
+ymax = np.max([6, 1.1*np.max(bfs_calc)])
+plt.ylim([0, ymax])
+ax = plt.gca()
+ax.axhspan(*kass_and_raftery_1995_lnbf["Positive"], facecolor='green', alpha=0.3)
+ax.axhspan(*kass_and_raftery_1995_lnbf["Strong"], facecolor='green', alpha=0.6)
+ax.axhspan(kass_and_raftery_1995_lnbf["Very strong"][0], ymax, facecolor='green', alpha=0.9)
+plt.annotate("No preference", (-0.4, np.mean(kass_and_raftery_1995_lnbf["No preference"])))
+plt.annotate("Positive", (-0.4, np.mean(kass_and_raftery_1995_lnbf["Positive"])))
+plt.annotate("Strong", (-0.4, np.mean(kass_and_raftery_1995_lnbf["Strong"])))
+plt.annotate("Very strong", (-0.4, kass_and_raftery_1995_lnbf["Very strong"][0]+1))
+ax.set_xticks(range(len(row_labels)), labels=row_labels)
+plt.ylabel("ln(Bayes Factor)")
+plt.xlabel("Comparison")
+plt.show()
