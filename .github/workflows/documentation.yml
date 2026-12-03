@@ -28,6 +28,15 @@ jobs:
       - name: Sphinx build
         run: |
           sphinx-build docs _build
+      - name: Sphinx build2
+        run: |
+          sphinx-build -b html -v docs _build
+      - name: Inspect build
+        run: |
+          ls docs
+          ls _build
+          ls _build/_static | head -30
+          find _build -name "*.html" | head
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
